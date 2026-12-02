@@ -1,0 +1,95 @@
+{
+  "micro": {
+    "precision": 0.9392129304286718,
+    "recall": 0.9111205794631444,
+    "f1": 0.9249535014490246,
+    "correct": 10692,
+    "predicted": 11384,
+    "gold": 11735
+  },
+  "per_type": {
+    "AGE": {
+      "precision": 0.9715302491103203,
+      "recall": 0.9381443298969072,
+      "f1": 0.9545454545454546,
+      "correct": 546,
+      "predicted": 562,
+      "gold": 582
+    },
+    "DATE": {
+      "precision": 0.9726027397260274,
+      "recall": 0.9873035066505441,
+      "f1": 0.9798979897989799,
+      "correct": 1633,
+      "predicted": 1679,
+      "gold": 1654
+    },
+    "GENDER": {
+      "precision": 0.9652777777777778,
+      "recall": 0.9025974025974026,
+      "f1": 0.9328859060402686,
+      "correct": 417,
+      "predicted": 432,
+      "gold": 462
+    },
+    "JOB": {
+      "precision": 0.7452830188679245,
+      "recall": 0.45664739884393063,
+      "f1": 0.5663082437275986,
+      "correct": 79,
+      "predicted": 106,
+      "gold": 173
+    },
+    "LOCATION": {
+      "precision": 0.9168882978723404,
+      "recall": 0.9315469488853861,
+      "f1": 0.9241594996090695,
+      "correct": 4137,
+      "predicted": 4512,
+      "gold": 4441
+    },
+    "NAME": {
+      "precision": 0.9672727272727273,
+      "recall": 0.8364779874213837,
+      "f1": 0.8971332209106239,
+      "correct": 266,
+      "predicted": 275,
+      "gold": 318
+    },
+    "ORGANIZATION": {
+      "precision": 0.9004392386530015,
+      "recall": 0.7976653696498055,
+      "f1": 0.8459422283356259,
+      "correct": 615,
+      "predicted": 683,
+      "gold": 771
+    },
+    "PATIENT_ID": {
+      "precision": 0.9785429141716567,
+      "recall": 0.9780548628428928,
+      "f1": 0.978298827637815,
+      "correct": 1961,
+      "predicted": 2004,
+      "gold": 2005
+    },
+    "SYMPTOM_AND_DISEASE": {
+      "precision": 0.9062170706006323,
+      "recall": 0.7570422535211268,
+      "f1": 0.8249400479616307,
+      "correct": 860,
+      "predicted": 949,
+      "gold": 1136
+    },
+    "TRANSPORTATION": {
+      "precision": 0.978021978021978,
+      "recall": 0.9222797927461139,
+      "f1": 0.9493333333333334,
+      "correct": 178,
+      "predicted": 182,
+      "gold": 193
+    }
+  },
+  "checkpoint": "checkpoints/bilstm_crf/full/best.pt",
+  "data_file": "data/PhoNER_COVID19/data/word/test_word.json",
+  "sentences": 3000
+}

@@ -1,0 +1,46 @@
+# Local data, weights and backups
+/data/
+/checkpoints/
+/baseline_bilstm_crf/
+/_github_sync/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Outputs that may contain source tokens, labels or vocabulary
+*.jsonl
+**/predictions*.json
+**/error_summary*.json
+**/error_examples*.json
+**/vocab*.json
+**/vocab*.pkl
+**/vocab*.txt
+
+# Python and Jupyter
+.venv/
+venv/
+env/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.py[cod]
+*.egg-info/
+
+# Local configuration and credentials
+.env
+.env.*
+*credentials*.json
+*secrets*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor and build outputs
+.vscode/
+.idea/
+/build/
+/dist/

@@ -1,0 +1,202 @@
+{
+  "format_version": 1,
+  "paths_relative_to": "project root",
+  "dataset": {
+    "name": "PhoNER_COVID19",
+    "level": "word",
+    "splits": {
+      "train": {
+        "path": "data/PhoNER_COVID19/data/word/train_word.json",
+        "sha256": "c514a3cf507b1d26a3ba56a45b1a76060e16336e41a8bdb7a367d1ce9823c5ab"
+      },
+      "dev": {
+        "path": "data/PhoNER_COVID19/data/word/dev_word.json",
+        "sha256": "b757d422db5799dc41f9a878b6608620d74241b7211b004b21c361796e834408"
+      },
+      "test": {
+        "path": "data/PhoNER_COVID19/data/word/test_word.json",
+        "sha256": "1bef77aa30b5582aba4a43fb0e4d62d470d14b1804cb2ee94404b42c58a7b643"
+      }
+    }
+  },
+  "test_sentences": 3000,
+  "evaluation_protocol": {
+    "unit": "entity",
+    "scheme": "IOB2",
+    "mode": "strict",
+    "match": "exact span and entity type",
+    "overall_average": "micro"
+  },
+  "verified_environment": {
+    "python": "3.13.7",
+    "pytorch": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "models": [
+    {
+      "model_id": "bilstm_crf_char_cnn_seed42",
+      "name": "Full Model",
+      "architecture": "Word Embedding + Character CNN + BiLSTM + CRF",
+      "seed": 42,
+      "checkpoint_path": "checkpoints/bilstm_crf/full/best.pt",
+      "checkpoint_sha256": "8ece4e44c2eaf13bc735feb61d869b53c68976a19554433ff88a1993393ad377",
+      "config": {
+        "train": {
+          "seed": 42,
+          "batch_size": 32,
+          "epochs": 12,
+          "patience": 3,
+          "learning_rate": 0.001,
+          "weight_decay": 0.01,
+          "grad_clip": 5.0,
+          "min_word_freq": 1,
+          "word_dim": 100,
+          "char_dim": 32,
+          "char_filters": 64,
+          "hidden_dim": 128,
+          "dropout": 0.3,
+          "constrain_bio": true
+        },
+        "model": {
+          "word_dim": 100,
+          "char_dim": 32,
+          "char_filters": 64,
+          "hidden_dim": 128,
+          "dropout": 0.3,
+          "constrain_bio": true
+        }
+      },
+      "label_schema": {
+        "format": "BIO",
+        "labels": [
+          "B-AGE",
+          "B-DATE",
+          "B-GENDER",
+          "B-JOB",
+          "B-LOCATION",
+          "B-NAME",
+          "B-ORGANIZATION",
+          "B-PATIENT_ID",
+          "B-SYMPTOM_AND_DISEASE",
+          "B-TRANSPORTATION",
+          "I-AGE",
+          "I-DATE",
+          "I-JOB",
+          "I-LOCATION",
+          "I-NAME",
+          "I-ORGANIZATION",
+          "I-PATIENT_ID",
+          "I-SYMPTOM_AND_DISEASE",
+          "I-TRANSPORTATION",
+          "O"
+        ]
+      },
+      "checkpoint_selection": "highest official validation entity-level micro F1",
+      "best_epoch": 12,
+      "validation_f1": 0.9290261411350399,
+      "trainable_parameters": 842840,
+      "evaluation_protocol": {
+        "unit": "entity",
+        "scheme": "IOB2",
+        "mode": "strict",
+        "match": "exact span and entity type",
+        "overall_average": "micro"
+      },
+      "metrics_path": "handover/bilstm_crf/full_metrics.json",
+      "original_metrics_path": "results/bilstm_crf/full/test/metrics.json",
+      "predictions_path": "results/bilstm_crf/full/test/predictions.jsonl",
+      "training_summary_path": "checkpoints/bilstm_crf/full/training_summary.json",
+      "sha256": {
+        "metrics": "5f2ccc12cfdd26127922858be578600f68c8150a55ecdfc2f8dadf954ff3b288",
+        "predictions": "a9854472760609b8ed6a2032cae1f47409939217075bbcea7853b6b5a766d427",
+        "original_metrics": "8d51c82835ec9fc22d08acaaa6641f32f6be390967b813fc0cd07a2fb5b3eedb",
+        "training_summary": "5f4bd36b1fc37c75864e4e0325af1b988207440e34b635a2cc21c1bcb21ce3ce"
+      },
+      "use_char_cnn": true
+    },
+    {
+      "model_id": "bilstm_crf_no_char_seed42",
+      "name": "No Character CNN",
+      "architecture": "Word Embedding + BiLSTM + CRF",
+      "seed": 42,
+      "checkpoint_path": "checkpoints/bilstm_crf/no_char/best.pt",
+      "checkpoint_sha256": "6bb476a157f229a80b6a5df02a00996a4d375e000b28e6eea549c9a196cdc1bd",
+      "config": {
+        "train": {
+          "seed": 42,
+          "batch_size": 32,
+          "epochs": 12,
+          "patience": 3,
+          "learning_rate": 0.001,
+          "weight_decay": 0.01,
+          "grad_clip": 5.0,
+          "min_word_freq": 1,
+          "word_dim": 100,
+          "char_dim": 32,
+          "char_filters": 64,
+          "hidden_dim": 128,
+          "dropout": 0.3,
+          "constrain_bio": true,
+          "use_char_cnn": false
+        },
+        "model": {
+          "word_dim": 100,
+          "char_dim": 32,
+          "char_filters": 64,
+          "hidden_dim": 128,
+          "dropout": 0.3,
+          "constrain_bio": true,
+          "use_char_cnn": false
+        }
+      },
+      "label_schema": {
+        "format": "BIO",
+        "labels": [
+          "B-AGE",
+          "B-DATE",
+          "B-GENDER",
+          "B-JOB",
+          "B-LOCATION",
+          "B-NAME",
+          "B-ORGANIZATION",
+          "B-PATIENT_ID",
+          "B-SYMPTOM_AND_DISEASE",
+          "B-TRANSPORTATION",
+          "I-AGE",
+          "I-DATE",
+          "I-JOB",
+          "I-LOCATION",
+          "I-NAME",
+          "I-ORGANIZATION",
+          "I-PATIENT_ID",
+          "I-SYMPTOM_AND_DISEASE",
+          "I-TRANSPORTATION",
+          "O"
+        ]
+      },
+      "checkpoint_selection": "highest official validation entity-level micro F1",
+      "best_epoch": 12,
+      "validation_f1": 0.9047619047619047,
+      "trainable_parameters": 765400,
+      "evaluation_protocol": {
+        "unit": "entity",
+        "scheme": "IOB2",
+        "mode": "strict",
+        "match": "exact span and entity type",
+        "overall_average": "micro"
+      },
+      "metrics_path": "handover/bilstm_crf/no_char_metrics.json",
+      "original_metrics_path": "results/bilstm_crf/no_char/test/metrics.json",
+      "predictions_path": "results/bilstm_crf/no_char/test/predictions.jsonl",
+      "training_summary_path": "checkpoints/bilstm_crf/no_char/training_summary.json",
+      "sha256": {
+        "metrics": "f3349cda4cf6f372e6be8da2fe8baa952ed68a1fa1609fecb4faf4314667a285",
+        "predictions": "ca0eb81d9116c2d2e021eb1cd34ce2e4cf45c141d64ec58585ca21808a87be75",
+        "original_metrics": "c759588b95520f25c632aa25f2bd282f9d8943e591f6ab865ddcfbe78548bb59",
+        "training_summary": "da8294f7103010e7110ddaa698a268bda6a871b10078aaec301b5cce42081c6f"
+      },
+      "use_char_cnn": false
+    }
+  ]
+}
