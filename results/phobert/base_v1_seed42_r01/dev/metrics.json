@@ -1,0 +1,125 @@
+{
+  "model_id": "phobert_base_v1_linear_seed42",
+  "config_id": "default",
+  "run_id": "base_v1_seed42_r01",
+  "code_snapshot_id": "796221c67f4d5d94d2c92f29d051a07d001bb77f820ef7cf66584fe8a54ac80d",
+  "config_sha256": "2a34471284e9f3681103e72dc4f544bafed4f1c71eead717f23a36874df473ea",
+  "dataset": "PhoNER_COVID19",
+  "dataset_level": "word",
+  "split": "dev",
+  "sentences": 2000,
+  "gold_support_field": "gold",
+  "evaluation_protocol": "entity_level_strict_iob2_micro_f1",
+  "micro": {
+    "precision": 0.9557416267942583,
+    "recall": 0.9616207542123563,
+    "f1": 0.958672177043061,
+    "correct": 7191,
+    "predicted": 7524,
+    "gold": 7478
+  },
+  "per_type": {
+    "AGE": {
+      "precision": 0.977961432506887,
+      "recall": 0.9833795013850416,
+      "f1": 0.9806629834254144,
+      "correct": 355,
+      "predicted": 363,
+      "gold": 361
+    },
+    "DATE": {
+      "precision": 0.9802690582959641,
+      "recall": 0.9909338168631007,
+      "f1": 0.9855725879170424,
+      "correct": 1093,
+      "predicted": 1115,
+      "gold": 1103
+    },
+    "GENDER": {
+      "precision": 0.9712230215827338,
+      "recall": 0.9747292418772563,
+      "f1": 0.972972972972973,
+      "correct": 270,
+      "predicted": 278,
+      "gold": 277
+    },
+    "JOB": {
+      "precision": 0.828125,
+      "recall": 0.803030303030303,
+      "f1": 0.8153846153846154,
+      "correct": 106,
+      "predicted": 128,
+      "gold": 132
+    },
+    "LOCATION": {
+      "precision": 0.9644167278063096,
+      "recall": 0.9605407380343441,
+      "f1": 0.962474830679114,
+      "correct": 2629,
+      "predicted": 2726,
+      "gold": 2737
+    },
+    "NAME": {
+      "precision": 0.9267015706806283,
+      "recall": 0.9414893617021277,
+      "f1": 0.9340369393139841,
+      "correct": 177,
+      "predicted": 191,
+      "gold": 188
+    },
+    "ORGANIZATION": {
+      "precision": 0.9160714285714285,
+      "recall": 0.9310344827586207,
+      "f1": 0.9234923492349235,
+      "correct": 513,
+      "predicted": 560,
+      "gold": 551
+    },
+    "PATIENT_ID": {
+      "precision": 0.9806351665375678,
+      "recall": 0.9921630094043887,
+      "f1": 0.9863654070899883,
+      "correct": 1266,
+      "predicted": 1291,
+      "gold": 1276
+    },
+    "SYMPTOM_AND_DISEASE": {
+      "precision": 0.8876117496807152,
+      "recall": 0.9073107049608355,
+      "f1": 0.8973531310522918,
+      "correct": 695,
+      "predicted": 783,
+      "gold": 766
+    },
+    "TRANSPORTATION": {
+      "precision": 0.9775280898876404,
+      "recall": 1.0,
+      "f1": 0.9886363636363636,
+      "correct": 87,
+      "predicted": 89,
+      "gold": 87
+    }
+  },
+  "invalid_bio_summary": {
+    "invalid_bio_transitions": 47,
+    "sentences_with_invalid_bio": 35,
+    "total_sentences": 2000
+  },
+  "checkpoint_sha256": "a1411c2aea87bcd62a111f480109cd3e29a963e1498d0645fd10395d9c165999",
+  "test_split_sha256": "64ce7daafe9576fb7a849126e1829c0fb714a29a2e4d6f2a572957996add8377",
+  "predictions_sha256": "fe864ccd9dbcdb01fda9c8ba0db13327e4bbf0ebb8f8972f89f01e6a2e0b2552",
+  "publish_generation_id": "base_v1_seed42_r01:a1411c2aea87:fe864ccd9dbc",
+  "source_metrics_path": "results/phobert/base_v1_seed42_r01/dev/metrics.json",
+  "predictions_path": "results/phobert/base_v1_seed42_r01/dev/predictions.jsonl",
+  "evaluation_environment": {
+    "python_version": "3.11.0",
+    "torch_version": "2.15.0+cpu",
+    "transformers_version": "4.57.6",
+    "huggingface_hub_version": "0.36.2",
+    "seqeval_version": "1.2.2",
+    "device_type": "cpu",
+    "gpu_name": null,
+    "cuda_version": null,
+    "precision": "fp32"
+  }
+}

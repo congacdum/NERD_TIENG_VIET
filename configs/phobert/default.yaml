@@ -1,0 +1,37 @@
+model_id: phobert_base_v1_linear_seed42
+config_id: default
+pretrained_model_name: vinai/phobert-base
+pretrained_revision: "01daacda68afe13d83023d16ec647239e344a1e6"
+tokenizer_class: PhobertTokenizer
+license: MIT
+
+seed: 42
+max_length: 256
+doc_stride: 64
+allow_oversized_word_truncation: false
+
+batch_size: 16
+eval_batch_size: 32
+epochs: 10
+patience: 3
+learning_rate: 3.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.1
+grad_clip: 1.0
+dropout: 0.1
+use_amp: true
+max_consecutive_amp_skips: 5
+
+dataset:
+  name: PhoNER_COVID19
+  level: word
+  source_repository: https://github.com/VinAIResearch/PhoNER_COVID19
+  source_revision: "9af190aa76adcfad0a2d14fab9bcab2b252c9c2e"
+  raw_sha256_lf:
+    train: "0686f29542592435b536c350706e280b58440dd23634fc161bc1a0544702a44c"
+    dev: "64ce7daafe9576fb7a849126e1829c0fb714a29a2e4d6f2a572957996add8377"
+    test: "5a10741ca499c2232db702f326eae03224f62b72aeadc9437a9fa1683708a2df"
+  historical_baseline_crlf_sha256:
+    train: "c514a3cf507b1d26a3ba56a45b1a76060e16336e41a8bdb7a367d1ce9823c5ab"
+    dev: "b757d422db5799dc41f9a878b6608620d74241b7211b004b21c361796e834408"
+    test: "1bef77aa30b5582aba4a43fb0e4d62d470d14b1804cb2ee94404b42c58a7b643"

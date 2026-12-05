@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "dev_oov_subword_summary",
+  "run_id": "base_v1_seed42_r01",
+  "split": "dev",
+  "dataset": "PhoNER_COVID19",
+  "dataset_level": "word",
+  "vinai_source_revision": "9af190aa76adcfad0a2d14fab9bcab2b252c9c2e",
+  "vocab_policy": "in_memory_only_no_vocab_file_persisted",
+  "contains_raw_text": false,
+  "provenance": {
+    "code_snapshot_id": "796221c67f4d5d94d2c92f29d051a07d001bb77f820ef7cf66584fe8a54ac80d",
+    "config_sha256": "2a34471284e9f3681103e72dc4f544bafed4f1c71eead717f23a36874df473ea",
+    "checkpoint_sha256": "a1411c2aea87bcd62a111f480109cd3e29a963e1498d0645fd10395d9c165999",
+    "train_split_sha256": "0686f29542592435b536c350706e280b58440dd23634fc161bc1a0544702a44c",
+    "dev_split_sha256": "64ce7daafe9576fb7a849126e1829c0fb714a29a2e4d6f2a572957996add8377",
+    "dev_predictions_sha256": "fe864ccd9dbcdb01fda9c8ba0db13327e4bbf0ebb8f8972f89f01e6a2e0b2552",
+    "dev_metrics_sha256": "b9d714f3ca681ba0008221ea98f8461ca6be39858f2a3a86f1042fda40351f99",
+    "tokenizer_bundle_sha256": "23fea9796e1b6c8f7a32ac260ccd9c8ac2aa32878c35ee122d45dd6e19fc6583"
+  },
+  "overall_dev_strict_micro": {
+    "precision": 0.9557416267942583,
+    "recall": 0.9616207542123563,
+    "f1": 0.958672177043061,
+    "correct": 7191,
+    "predicted": 7524,
+    "gold": 7478
+  },
+  "oov_strict_metrics": {
+    "sentences": 2000,
+    "train_vocab_size": 5241,
+    "gold_support_field": "gold",
+    "evaluation_protocol": "oov_entity_level_strict_iob2_micro_f1",
+    "micro": {
+      "precision": 0.9275905118601748,
+      "recall": 0.9060975609756098,
+      "f1": 0.9167180752621839,
+      "correct": 743,
+      "predicted": 801,
+      "gold": 820
+    },
+    "per_type": {
+      "AGE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "correct": 0,
+        "predicted": 0,
+        "gold": 0
+      },
+      "DATE": {
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "correct": 20,
+        "predicted": 20,
+        "gold": 21
+      },
+      "GENDER": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "correct": 0,
+        "predicted": 0,
+        "gold": 0
+      },
+      "JOB": {
+        "precision": 0.625,
+        "recall": 0.5,
+        "f1": 0.5555555555555556,
+        "correct": 5,
+        "predicted": 8,
+        "gold": 10
+      },
+      "LOCATION": {
+        "precision": 0.9338422391857506,
+        "recall": 0.9291139240506329,
+        "f1": 0.9314720812182741,
+        "correct": 367,
+        "predicted": 393,
+        "gold": 395
+      },
+      "NAME": {
+        "precision": 0.9230769230769231,
+        "recall": 0.8695652173913043,
+        "f1": 0.8955223880597015,
+        "correct": 60,
+        "predicted": 65,
+        "gold": 69
+      },
+      "ORGANIZATION": {
+        "precision": 0.8490566037735849,
+        "recall": 0.8181818181818182,
+        "f1": 0.8333333333333334,
+        "correct": 45,
+        "predicted": 53,
+        "gold": 55
+      },
+      "PATIENT_ID": {
+        "precision": 0.9942857142857143,
+        "recall": 0.9942857142857143,
+        "f1": 0.9942857142857143,
+        "correct": 174,
+        "predicted": 175,
+        "gold": 175
+      },
+      "SYMPTOM_AND_DISEASE": {
+        "precision": 0.7586206896551724,
+        "recall": 0.6567164179104478,
+        "f1": 0.704,
+        "correct": 44,
+        "predicted": 58,
+        "gold": 67
+      },
+      "TRANSPORTATION": {
+        "precision": 0.9655172413793104,
+        "recall": 1.0,
+        "f1": 0.9824561403508771,
+        "correct": 28,
+        "predicted": 29,
+        "gold": 28
+      }
+    },
+    "invalid_bio_summary": {
+      "invalid_bio_transitions": 47,
+      "sentences_with_invalid_bio": 35,
+      "total_sentences": 2000
+    }
+  },
+  "in_vocab_strict_metrics": {
+    "sentences": 2000,
+    "train_vocab_size": 5241,
+    "gold_support_field": "gold",
+    "evaluation_protocol": "in_vocab_entity_level_strict_iob2_micro_f1",
+    "micro": {
+      "precision": 0.9590956418265655,
+      "recall": 0.9684589966957045,
+      "f1": 0.9637545773858456,
+      "correct": 6448,
+      "predicted": 6723,
+      "gold": 6658
+    },
+    "per_type": {
+      "AGE": {
+        "precision": 0.977961432506887,
+        "recall": 0.9833795013850416,
+        "f1": 0.9806629834254145,
+        "correct": 355,
+        "predicted": 363,
+        "gold": 361
+      },
+      "DATE": {
+        "precision": 0.9799086757990868,
+        "recall": 0.9916820702402958,
+        "f1": 0.9857602204869085,
+        "correct": 1073,
+        "predicted": 1095,
+        "gold": 1082
+      },
+      "GENDER": {
+        "precision": 0.9712230215827338,
+        "recall": 0.9747292418772563,
+        "f1": 0.972972972972973,
+        "correct": 270,
+        "predicted": 278,
+        "gold": 277
+      },
+      "JOB": {
+        "precision": 0.8416666666666667,
+        "recall": 0.8278688524590164,
+        "f1": 0.8347107438016529,
+        "correct": 101,
+        "predicted": 120,
+        "gold": 122
+      },
+      "LOCATION": {
+        "precision": 0.9695670810115731,
+        "recall": 0.9658411614005123,
+        "f1": 0.9677005347593584,
+        "correct": 2262,
+        "predicted": 2333,
+        "gold": 2342
+      },
+      "NAME": {
+        "precision": 0.9285714285714286,
+        "recall": 0.9831932773109243,
+        "f1": 0.9551020408163267,
+        "correct": 117,
+        "predicted": 126,
+        "gold": 119
+      },
+      "ORGANIZATION": {
+        "precision": 0.9230769230769231,
+        "recall": 0.9435483870967742,
+        "f1": 0.9332003988035893,
+        "correct": 468,
+        "predicted": 507,
+        "gold": 496
+      },
+      "PATIENT_ID": {
+        "precision": 0.978494623655914,
+        "recall": 0.9918256130790191,
+        "f1": 0.9851150202976996,
+        "correct": 1092,
+        "predicted": 1116,
+        "gold": 1101
+      },
+      "SYMPTOM_AND_DISEASE": {
+        "precision": 0.8979310344827586,
+        "recall": 0.9313304721030042,
+        "f1": 0.9143258426966291,
+        "correct": 651,
+        "predicted": 725,
+        "gold": 699
+      },
+      "TRANSPORTATION": {
+        "precision": 0.9833333333333333,
+        "recall": 1.0,
+        "f1": 0.9915966386554621,
+        "correct": 59,
+        "predicted": 60,
+        "gold": 59
+      }
+    }
+  },
+  "oov_plus_in_vocab_partition_exact": true,
+  "token_level_oov_summary": {
+    "train_vocab_size": 5241,
+    "dev_total_sentences": 2000,
+    "dev_sentences_with_oov_token": 792,
+    "dev_total_tokens": 56283,
+    "dev_oov_tokens": 1530,
+    "dev_oov_token_rate": 0.027184052022813283,
+    "dev_unique_tokens": 4381,
+    "dev_unique_oov_tokens": 1272,
+    "dev_unique_oov_token_rate": 0.2903446701666286
+  },
+  "subword_and_unk_summary": {
+    "max_length": 256,
+    "doc_stride": 64,
+    "max_content": 254,
+    "allow_oversized_word_truncation": false,
+    "unk_token_id": 3,
+    "dev_total_sentences": 2000,
+    "dev_total_windows": 2000,
+    "dev_sentences_exceeding_max_content": 0,
+    "dev_max_sentence_content_subwords": 182,
+    "dev_total_words": 56283,
+    "dev_total_subwords": 59325,
+    "mean_subwords_per_word": 1.0540482916688876,
+    "max_subwords_per_word": 7,
+    "words_exceeding_max_content": 0,
+    "multi_subword_word_count": 2003,
+    "multi_subword_word_rate": 0.03558801058934314,
+    "subword_length_histogram": {
+      "1": 54280,
+      "2": 1182,
+      "3": 659,
+      "4_plus": 162
+    },
+    "unk_subword_count": 179,
+    "unk_subword_rate": 0.0030172777075431942,
+    "words_containing_unk_count": 162,
+    "words_containing_unk_rate": 0.0028783113906508183,
+    "sentences_containing_unk_count": 20,
+    "empty_encode_fallback_to_unk_word_count": 0
+  },
+  "dev_entity_span_subword_breakdown": {
+    "single_subword_only_spans": {
+      "precision": 0.9559115179252479,
+      "recall": 0.9651879235982748,
+      "f1": 0.9605273242891086,
+      "correct": 6266,
+      "predicted": 6555,
+      "gold": 6492
+    },
+    "contains_multi_subword_spans": {
+      "precision": 0.9545923632610939,
+      "recall": 0.9381338742393509,
+      "f1": 0.9462915601023018,
+      "correct": 925,
+      "predicted": 969,
+      "gold": 986
+    },
+    "single_plus_multi_partition_exact": true,
+    "contains_unk_subword_spans": {
+      "precision": 0.8,
+      "recall": 0.717948717948718,
+      "f1": 0.7567567567567569,
+      "correct": 28,
+      "predicted": 35,
+      "gold": 39
+    }
+  }
+}

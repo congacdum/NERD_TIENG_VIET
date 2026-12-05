@@ -1,0 +1,128 @@
+{
+  "format_version": 1,
+  "paths_relative_to": "project root",
+  "checksum_spec": {
+    "phobert_generated_text_json": "sha256 on canonical UTF-8 LF bytes (verify via git cat-file blob HEAD:<path> if working tree uses CRLF checkout)",
+    "binary_and_external_splits": "sha256 on exact raw bytes"
+  },
+  "dataset": {
+    "name": "PhoNER_COVID19",
+    "level": "word",
+    "vinai_source_revision": "9af190aa76adcfad0a2d14fab9bcab2b252c9c2e",
+    "raw_sha256_lf": {
+      "train": "0686f29542592435b536c350706e280b58440dd23634fc161bc1a0544702a44c",
+      "dev": "64ce7daafe9576fb7a849126e1829c0fb714a29a2e4d6f2a572957996add8377",
+      "test": "5a10741ca499c2232db702f326eae03224f62b72aeadc9437a9fa1683708a2df"
+    },
+    "historical_baseline_crlf_sha256": {
+      "train": "c514a3cf507b1d26a3ba56a45b1a76060e16336e41a8bdb7a367d1ce9823c5ab",
+      "dev": "b757d422db5799dc41f9a878b6608620d74241b7211b004b21c361796e834408",
+      "test": "1bef77aa30b5582aba4a43fb0e4d62d470d14b1804cb2ee94404b42c58a7b643"
+    }
+  },
+  "test_sentences": 3000,
+  "evaluation_protocol": "entity_level_strict_iob2_micro_f1",
+  "verified_environment": {
+    "code_commit": "6feb4b2af8beb588a34d7744c00c8ae37f1f01b4+untracked",
+    "training_environment": {
+      "python_version": "3.13.16",
+      "torch_version": "2.11.0+cu130",
+      "transformers_version": "4.57.6",
+      "huggingface_hub_version": "0.36.2",
+      "seqeval_version": "1.2.2",
+      "device_type": "cuda",
+      "gpu_name": "Tesla T4",
+      "cuda_version": "13.0",
+      "max_content": 254,
+      "seed": 42,
+      "precision": "fp16"
+    },
+    "evaluation_environment": {
+      "python_version": "3.11.0",
+      "torch_version": "2.15.0+cpu",
+      "transformers_version": "4.57.6",
+      "huggingface_hub_version": "0.36.2",
+      "seqeval_version": "1.2.2",
+      "device_type": "cpu",
+      "gpu_name": null,
+      "cuda_version": null,
+      "precision": "fp32"
+    }
+  },
+  "models": [
+    {
+      "model_id": "phobert_base_v1_linear_seed42",
+      "name": "PhoBERT-base v1 Linear NER",
+      "architecture": "vinai/phobert-base + Dropout + Linear (First-Subword + Single-Window Supervision)",
+      "run_id": "base_v1_seed42_r01",
+      "code_snapshot_id": "796221c67f4d5d94d2c92f29d051a07d001bb77f820ef7cf66584fe8a54ac80d",
+      "config_sha256": "2a34471284e9f3681103e72dc4f544bafed4f1c71eead717f23a36874df473ea",
+      "publish_generation_id": "base_v1_seed42_r01:a1411c2aea87:445f70426ccb",
+      "pretrained_model_name": "vinai/phobert-base",
+      "pretrained_revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "tokenizer_class": "PhobertTokenizer",
+      "license": "MIT",
+      "seed": 42,
+      "precision": "fp16",
+      "global_optimizer_steps": 2518,
+      "amp_skipped_steps": 2,
+      "resumed_from_epoch": null,
+      "hardware_changed": false,
+      "config": {
+        "config_id": "default",
+        "max_length": 256,
+        "doc_stride": 64,
+        "allow_oversized_word_truncation": false
+      },
+      "label_schema": {
+        "num_labels": 20,
+        "entity_types": [
+          "AGE",
+          "DATE",
+          "GENDER",
+          "JOB",
+          "LOCATION",
+          "NAME",
+          "ORGANIZATION",
+          "PATIENT_ID",
+          "SYMPTOM_AND_DISEASE",
+          "TRANSPORTATION"
+        ],
+        "labels": [
+          "B-AGE",
+          "B-DATE",
+          "B-GENDER",
+          "B-JOB",
+          "B-LOCATION",
+          "B-NAME",
+          "B-ORGANIZATION",
+          "B-PATIENT_ID",
+          "B-SYMPTOM_AND_DISEASE",
+          "B-TRANSPORTATION",
+          "I-AGE",
+          "I-DATE",
+          "I-JOB",
+          "I-LOCATION",
+          "I-NAME",
+          "I-ORGANIZATION",
+          "I-PATIENT_ID",
+          "I-SYMPTOM_AND_DISEASE",
+          "I-TRANSPORTATION",
+          "O"
+        ]
+      },
+      "checkpoint_selection": "best_dev_strict_micro_f1",
+      "best_epoch": 5,
+      "validation_f1": 0.9586027598160123,
+      "trainable_parameters": 135013652,
+      "checkpoint_path": "checkpoints/phobert/base_v1_seed42_r01/best.pt",
+      "checkpoint_sha256": "a1411c2aea87bcd62a111f480109cd3e29a963e1498d0645fd10395d9c165999",
+      "metrics_path": "handover/phobert/metrics.json",
+      "metrics_sha256": "cc3f6df4d1b52540415d5616558ab937d1b230bbef067850580f7b17b6fd062f",
+      "source_metrics_path": "results/phobert/base_v1_seed42_r01/test/metrics.json",
+      "source_metrics_sha256": "cc3f6df4d1b52540415d5616558ab937d1b230bbef067850580f7b17b6fd062f",
+      "predictions_path": "results/phobert/base_v1_seed42_r01/test/predictions.jsonl",
+      "predictions_sha256": "445f70426ccb4fdfb6fd685f2d009369b5a85935dd8ef0a6abc95b8a854d7104"
+    }
+  ]
+}
