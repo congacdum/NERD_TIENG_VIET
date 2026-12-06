@@ -1,0 +1,145 @@
+{
+  "model_id": "bilstm_crf_syllable_full",
+  "config_id": "syllable_full",
+  "dataset": "PhoNER_COVID19",
+  "dataset_level": "word",
+  "split": "test_syllable",
+  "evaluation_protocol": {
+    "unit": "entity",
+    "scheme": "IOB2",
+    "mode": "strict",
+    "match": "exact span and entity type",
+    "overall_average": "micro"
+  },
+  "gold_support_field": "gold",
+  "sentences": 3000,
+  "micro": {
+    "precision": 0.9363636363636364,
+    "recall": 0.9128248828291435,
+    "f1": 0.9244444444444445,
+    "correct": 10712,
+    "predicted": 11440,
+    "gold": 11735
+  },
+  "per_type": {
+    "AGE": {
+      "precision": 0.9568965517241379,
+      "recall": 0.9536082474226805,
+      "f1": 0.955249569707401,
+      "correct": 555,
+      "predicted": 580,
+      "gold": 582
+    },
+    "DATE": {
+      "precision": 0.9674940898345153,
+      "recall": 0.9897218863361548,
+      "f1": 0.9784817692767483,
+      "correct": 1637,
+      "predicted": 1692,
+      "gold": 1654
+    },
+    "GENDER": {
+      "precision": 0.948051948051948,
+      "recall": 0.948051948051948,
+      "f1": 0.948051948051948,
+      "correct": 438,
+      "predicted": 462,
+      "gold": 462
+    },
+    "JOB": {
+      "precision": 0.7586206896551724,
+      "recall": 0.5086705202312138,
+      "f1": 0.6089965397923875,
+      "correct": 88,
+      "predicted": 116,
+      "gold": 173
+    },
+    "LOCATION": {
+      "precision": 0.9297052154195011,
+      "recall": 0.9232154920063049,
+      "f1": 0.9264489888148232,
+      "correct": 4100,
+      "predicted": 4410,
+      "gold": 4441
+    },
+    "NAME": {
+      "precision": 0.9479166666666666,
+      "recall": 0.8584905660377359,
+      "f1": 0.9009900990099009,
+      "correct": 273,
+      "predicted": 288,
+      "gold": 318
+    },
+    "ORGANIZATION": {
+      "precision": 0.8529014844804319,
+      "recall": 0.8197146562905318,
+      "f1": 0.835978835978836,
+      "correct": 632,
+      "predicted": 741,
+      "gold": 771
+    },
+    "PATIENT_ID": {
+      "precision": 0.9780439121756487,
+      "recall": 0.9775561097256857,
+      "f1": 0.9777999501122474,
+      "correct": 1960,
+      "predicted": 2004,
+      "gold": 2005
+    },
+    "SYMPTOM_AND_DISEASE": {
+      "precision": 0.8875,
+      "recall": 0.75,
+      "f1": 0.8129770992366412,
+      "correct": 852,
+      "predicted": 960,
+      "gold": 1136
+    },
+    "TRANSPORTATION": {
+      "precision": 0.946524064171123,
+      "recall": 0.917098445595855,
+      "f1": 0.9315789473684212,
+      "correct": 177,
+      "predicted": 187,
+      "gold": 193
+    }
+  },
+  "seed": 42,
+  "predictions_path": "results/bilstm_crf/syllable_full_seed42/test/predictions.jsonl",
+  "dataset_sha256_lf": "4b677028d6db5e1dab74d727d88b719454da60cfeaba681d9ee401fc83b04c77",
+  "sentence_ids_fingerprint": "3711d107391d7fc88c62b2dfb3cd0de49ed39656d96df635c34a02a8d548f74a",
+  "validation_summary": {
+    "total_official_sentences": 3000,
+    "target_sentences": 3000,
+    "total_prediction_rows": 3000,
+    "evaluated_sentences": 3000,
+    "out_of_order_rows": 0,
+    "subset_mode": false,
+    "missing_policy": "raise",
+    "invalid_prediction_policy": "raise",
+    "duplicate_sentence_id_count": 0,
+    "unknown_sentence_id_count": 0,
+    "missing_sentence_id_count": 0,
+    "schema_error_count": 0,
+    "token_mismatch_count": 0,
+    "gold_label_mismatch_count": 0,
+    "length_mismatch_count": 0,
+    "unknown_pred_label_count": 0,
+    "bio_violation_sentences": 0,
+    "bio_violation_count": 0,
+    "orphan_token_count": 0,
+    "invalid_transition_count": 0,
+    "policy_action_count": 0,
+    "policy_actions": []
+  },
+  "seqeval_verification": {
+    "verified": true,
+    "tolerance": 1e-12,
+    "micro_max_diff": 0.0,
+    "per_type_max_diff": 0.0,
+    "seqeval_micro": {
+      "precision": 0.9363636363636364,
+      "recall": 0.9128248828291435,
+      "f1": 0.9244444444444445
+    }
+  }
+}

@@ -603,7 +603,17 @@ def test_t011_f01_preflight_and_alignment_share_single_validate_window_budget(
     reason="Local PhoNER_COVID19 splits not present on this machine",
 )
 def test_local_official_splits_strict_parse_and_raw_sha256() -> None:
+    import os
+    from ner.models.phobert import HISTORICAL_BASELINE_CRLF_SHA256_REF
     data_dir = data_directory()
+    # If NER_DATA_DIR is unset and default word/ uses historical CRLF bytes, verify the sibling word_lf/ mirror
+    # when present while still asserting exact raw LF SHA-256 without relaxing provenance guards.
+    if (
+        not os.environ.get("NER_DATA_DIR")
+        and sha256_file(data_dir / "train_word.json") == HISTORICAL_BASELINE_CRLF_SHA256_REF["train"]
+        and (data_dir.parent / "word_lf" / "train_word.json").is_file()
+    ):
+        data_dir = data_dir.parent / "word_lf"
     expected_counts = {"train": 5027, "dev": 2000, "test": 3000}
     loaded = {}
     for split, expected_count in expected_counts.items():

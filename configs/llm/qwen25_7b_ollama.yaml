@@ -1,0 +1,21 @@
+model_id: qwen25_7b_ollama_q4km
+config_id: v3_text_span_ollama_schema
+backend: ollama
+ollama_url: http://localhost:11434
+ollama_model: qwen2.5:7b
+quantization: Q4_K_M
+use_json_schema: true
+keep_alive: 5m
+
+prompt_version: v3_text_span_schema
+seed: 42
+num_few_shot: 5
+max_example_tokens: 35
+subset_size: 100
+subset_strategy: stratified
+num_ctx: 4096
+max_new_tokens: 320
+do_sample: false
+temperature: 0.0
+request_timeout_s: 120
+max_retries: 1

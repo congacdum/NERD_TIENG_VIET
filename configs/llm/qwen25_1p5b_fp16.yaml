@@ -1,0 +1,19 @@
+model_id: qwen25_1p5b_fp16_corrected
+config_id: v3_text_span_fp16
+backend: hf_transformers
+pretrained_model_name: Qwen/Qwen2.5-1.5B-Instruct
+pretrained_revision: fb163acb387a011a0cd205b259aa1b253299a05d
+local_files_only: true
+quantization: fp16
+
+prompt_version: v3_text_span_schema
+seed: 42
+num_few_shot: 5
+max_example_tokens: 35
+subset_size: 100
+subset_strategy: stratified
+max_new_tokens: 320
+do_sample: false
+temperature: 0.0
+top_p: 1.0
+max_retries: 0

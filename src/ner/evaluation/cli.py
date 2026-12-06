@@ -10,18 +10,25 @@ from typing import Any
 from .analysis import (
     analyze_errors,
     compare_models,
+    filter_rows_by_ids,
     render_comparison_markdown,
     select_subset,
 )
-from .metrics import build_metrics_artifact, compute_metrics, verify_with_seqeval
+from .metrics import (
+    build_metrics_artifact,
+    compute_metrics,
+    verify_with_seqeval,
+)
 from .plotting import plot_overall_comparison, plot_per_type_f1
 from .schema import (
     PHONER_ALL_BIO_LABELS,
     PHONER_MANIFEST_LABELS,
+    compute_sentence_ids_fingerprint,
     load_json,
     load_official_split,
     load_predictions_jsonl,
     save_json,
+    sha256_canonical_lf,
 )
 from .validator import align_and_validate
 
@@ -48,6 +55,8 @@ def run_evaluate_command(args: argparse.Namespace) -> dict[str, Any]:
     if args.subset_file:
         subset_info = load_json(args.subset_file)
         subset_ids = subset_info["sentence_ids"]
+        if getattr(args, "filter_subset", False):
+            pred_rows = filter_rows_by_ids(pred_rows, subset_ids)
 
     allowed_labels = (
         PHONER_ALL_BIO_LABELS if args.allow_all_bio else PHONER_MANIFEST_LABELS
@@ -80,6 +89,10 @@ def run_evaluate_command(args: argparse.Namespace) -> dict[str, Any]:
         metrics_result=metrics_result,
         seed=args.seed,
         predictions_path=str(args.predictions),
+        dataset_sha256_lf=sha256_canonical_lf(args.official_split),
+        sentence_ids_fingerprint=compute_sentence_ids_fingerprint(
+            [row["sentence_id"] for row in aligned_rows]
+        ),
         validation_summary=validation_report.to_summary_dict(),
         seqeval_verification=seqeval_verification,
         subset_info=subset_info,
@@ -161,6 +174,11 @@ def build_parser() -> argparse.ArgumentParser:
     eval_parser.add_argument("--split-name", default="official test")
     eval_parser.add_argument("--seed", type=int, default=None)
     eval_parser.add_argument("--subset-file", default=None)
+    eval_parser.add_argument(
+        "--filter-subset",
+        action="store_true",
+        help="Filter full-split predictions down to --subset-file sentence_ids before validation.",
+    )
     eval_parser.add_argument("--missing-policy", choices=["raise", "fill_o"], default="raise")
     eval_parser.add_argument("--invalid-policy", choices=["raise", "fill_o"], default="raise")
     eval_parser.add_argument("--strict-bio", action="store_true")

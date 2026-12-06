@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from typing import Any, Iterable, Sequence
+from typing import Any, Collection, Iterable, Sequence
 
 from .schema import EVALUATION_PROTOCOL, PHONER_ENTITY_TYPES
 
@@ -133,6 +133,59 @@ def compute_metrics(
     return result
 
 
+def compute_oov_metrics(
+    aligned_rows: Sequence[dict[str, Any]],
+    train_word_vocab: Collection[str],
+    *,
+    entity_types: Iterable[str] | None = None,
+) -> dict[str, Any]:
+    """Compute strict IOB2 metrics restricted to OOV entity spans relative to ``train_word_vocab``.
+
+    An entity span ``(type, start, end)`` is OOV iff ``tokens[start:end]`` contains at least
+    one word-level token absent from ``train_word_vocab``. Gold and predicted spans are filtered
+    independently per sentence before exact span/type matching.
+    """
+    vocab = frozenset(train_word_vocab)
+    tp: Counter[str] = Counter()
+    predicted: Counter[str] = Counter()
+    gold: Counter[str] = Counter()
+    observed_types: set[str] = set()
+
+    for row in aligned_rows:
+        tokens = row["tokens"]
+        is_oov = lambda span: any(tok not in vocab for tok in tokens[span[1]:span[2]])
+        gold_oov = {s for s in extract_iob2_strict_entities(row["gold_labels"]) if is_oov(s)}
+        pred_oov = {s for s in extract_iob2_strict_entities(row["pred_labels"]) if is_oov(s)}
+        for entity_type, _, _ in gold_oov & pred_oov:
+            tp[entity_type] += 1
+        for entity_type, _, _ in gold_oov:
+            gold[entity_type] += 1
+            observed_types.add(entity_type)
+        for entity_type, _, _ in pred_oov:
+            predicted[entity_type] += 1
+            observed_types.add(entity_type)
+
+    ordered_types = (
+        sorted(set(PHONER_ENTITY_TYPES) | observed_types)
+        if entity_types is None
+        else sorted(set(entity_types) | observed_types)
+    )
+    micro_correct = sum(tp[t] for t in ordered_types)
+    micro_predicted = sum(predicted[t] for t in ordered_types)
+    micro_gold = sum(gold[t] for t in ordered_types)
+
+    return {
+        "sentences": len(aligned_rows),
+        "train_vocab_size": len(vocab),
+        "gold_support_field": "gold",
+        "micro": _precision_recall_f1(micro_correct, micro_predicted, micro_gold),
+        "per_type": {
+            t: _precision_recall_f1(tp[t], predicted[t], gold[t])
+            for t in ordered_types
+        },
+    }
+
+
 def verify_with_seqeval(
     aligned_rows: Sequence[dict[str, Any]],
     computed_metrics: dict[str, Any],
@@ -234,6 +287,8 @@ def build_metrics_artifact(
     dataset_level: str = "word",
     seed: int | None = None,
     predictions_path: str | None = None,
+    dataset_sha256_lf: str | None = None,
+    sentence_ids_fingerprint: str | None = None,
     validation_summary: dict[str, Any] | None = None,
     seqeval_verification: dict[str, Any] | None = None,
     subset_info: dict[str, Any] | None = None,
@@ -255,6 +310,10 @@ def build_metrics_artifact(
         artifact["seed"] = seed
     if predictions_path is not None:
         artifact["predictions_path"] = predictions_path
+    if dataset_sha256_lf is not None:
+        artifact["dataset_sha256_lf"] = dataset_sha256_lf
+    if sentence_ids_fingerprint is not None:
+        artifact["sentence_ids_fingerprint"] = sentence_ids_fingerprint
     if "token_accuracy" in metrics_result:
         artifact["token_accuracy"] = metrics_result["token_accuracy"]
     if validation_summary is not None:

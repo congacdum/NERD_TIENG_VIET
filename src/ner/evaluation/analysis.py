@@ -8,7 +8,11 @@ from collections import Counter, defaultdict
 from typing import Any, Iterable, Mapping, Sequence
 
 from .metrics import EntitySpan, extract_iob2_strict_entities
-from .schema import PHONER_ENTITY_TYPES
+from .schema import (
+    PHONER_ENTITY_TYPES,
+    compute_sentence_ids_fingerprint,
+    normalize_evaluation_protocol,
+)
 
 ERROR_CATEGORIES: tuple[str, ...] = (
     "type_error",
@@ -120,6 +124,7 @@ def select_subset(
         "seed": seed if strategy != "first_n" else None,
         "size": len(selected_ids),
         "total_official_sentences": total,
+        "sentence_ids_fingerprint": compute_sentence_ids_fingerprint(selected_ids),
         "sentence_ids": selected_ids,
     }
 
@@ -368,15 +373,33 @@ def analyze_errors(
     return {"summary": summary, "examples": examples}
 
 
+def _extract_identity_fingerprints(artifact: Mapping[str, Any]) -> tuple[str | None, str | None]:
+    """Return ``(dataset_sha256_lf, sentence_ids_fingerprint)`` when present in artifact."""
+    dataset_fp = artifact.get("dataset_sha256_lf")
+    subset_info = artifact.get("subset_info")
+    sent_fp = artifact.get("sentence_ids_fingerprint")
+    if sent_fp is None and isinstance(subset_info, Mapping):
+        sent_fp = subset_info.get("sentence_ids_fingerprint")
+        if sent_fp is None and isinstance(subset_info.get("sentence_ids"), Sequence):
+            sent_fp = compute_sentence_ids_fingerprint(subset_info["sentence_ids"])
+    return (
+        str(dataset_fp) if dataset_fp is not None else None,
+        str(sent_fp) if sent_fp is not None else None,
+    )
+
+
 def compare_models(
     model_metrics_map: Mapping[str, dict[str, Any]],
     *,
     allow_different_splits: bool = False,
+    require_identity: bool = False,
 ) -> dict[str, Any]:
     """Build a structured benchmark comparison across multiple models' metrics artifacts.
 
-    Enforces equal ``split`` and ``sentences`` count by default so full-test and subset
-    results are kept in separate tables.
+    Enforces equal ``split``, ``sentences`` count, compatible ``evaluation_protocol``,
+    matching ``dataset``/``dataset_level`` (when present), and identical evaluation
+    identity fingerprints (``sentence_ids_fingerprint`` / ``dataset_sha256_lf``) when
+    available (or mandatory if ``require_identity=True``).
     """
     if not model_metrics_map:
         raise ValueError("model_metrics_map must contain at least one model")
@@ -390,6 +413,46 @@ def compare_models(
             "Refusing to merge metrics from different splits/sizes into one table: "
             f"splits={sorted(str(s) for s in splits)}, sentences={sorted(sentence_counts)}. "
             "Use a separate table for subset comparisons."
+        )
+
+    datasets = {
+        (m.get("dataset"), m.get("dataset_level"))
+        for m in model_metrics_map.values()
+        if m.get("dataset") is not None or m.get("dataset_level") is not None
+    }
+    if not allow_different_splits and len(datasets) > 1:
+        raise ValueError(f"Refusing to merge metrics from different datasets: {sorted(datasets)}")
+
+    protocols = [
+        normalize_evaluation_protocol(m.get("evaluation_protocol"))
+        for m in model_metrics_map.values()
+        if m.get("evaluation_protocol") is not None
+    ]
+    if not allow_different_splits and protocols:
+        canonical_proto = protocols[0]
+        if any(proto != canonical_proto for proto in protocols[1:]):
+            raise ValueError("Incompatible evaluation_protocol across models in comparison")
+
+    identities = [_extract_identity_fingerprints(model_metrics_map[name]) for name in model_names]
+    dataset_fps = {d_fp for d_fp, _ in identities if d_fp is not None}
+    sent_fps = {s_fp for _, s_fp in identities if s_fp is not None}
+
+    if not allow_different_splits:
+        if len(dataset_fps) > 1:
+            raise ValueError(
+                f"Dataset fingerprint mismatch across models: {sorted(dataset_fps)}"
+            )
+        if len(sent_fps) > 1:
+            raise ValueError(
+                f"Evaluation sentence_ids_fingerprint mismatch across models: {sorted(sent_fps)}"
+            )
+
+    all_have_sent_fp = all(s_fp is not None for _, s_fp in identities)
+    identity_verified = bool(all_have_sent_fp and len(sent_fps) == 1 and len(dataset_fps) <= 1)
+    if require_identity and not identity_verified:
+        raise ValueError(
+            "require_identity=True requires every model metrics artifact to carry a "
+            "matching sentence_ids_fingerprint (and consistent dataset_sha256_lf)."
         )
 
     entity_types = sorted(
@@ -455,6 +518,7 @@ def compare_models(
     return {
         "split": next(iter(splits)) if len(splits) == 1 else "mixed",
         "sentences": next(iter(sentence_counts)) if len(sentence_counts) == 1 else None,
+        "identity_verified": identity_verified,
         "models": model_names,
         "overall": overall_rows,
         "per_type": per_type_rows,

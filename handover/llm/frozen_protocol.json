@@ -1,0 +1,150 @@
+{
+  "frozen_after": "dev_pilot_40_iteration_2",
+  "prompt_version": "v3_text_span_schema",
+  "train_example_ids": [
+    40,
+    1037,
+    749,
+    2503,
+    3276
+  ],
+  "covered_entity_types_in_prompt": [
+    "AGE",
+    "DATE",
+    "GENDER",
+    "JOB",
+    "LOCATION",
+    "NAME",
+    "ORGANIZATION",
+    "PATIENT_ID",
+    "SYMPTOM_AND_DISEASE",
+    "TRANSPORTATION"
+  ],
+  "num_few_shot": 5,
+  "max_example_tokens": 35,
+  "max_new_tokens": 320,
+  "temperature": 0.0,
+  "do_sample": false,
+  "seed": 42,
+  "ollama_num_ctx": 4096,
+  "ollama_use_json_schema": true,
+  "entity_json_schema": {
+    "type": "object",
+    "properties": {
+      "entities": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "AGE",
+                "DATE",
+                "GENDER",
+                "JOB",
+                "LOCATION",
+                "NAME",
+                "ORGANIZATION",
+                "PATIENT_ID",
+                "SYMPTOM_AND_DISEASE",
+                "TRANSPORTATION"
+              ]
+            }
+          },
+          "required": [
+            "text",
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "entities"
+    ],
+    "additionalProperties": false
+  },
+  "dev_pilot_40_spec_fingerprint": "e3cb85697ae7a05731ca73934952595650056fced2ab69e73f0ac51c6df5ad7b",
+  "dev_pilot_40_results": {
+    "qwen25_1p5b_fp16_corrected": {
+      "micro": {
+        "precision": 0.6170212765957447,
+        "recall": 0.5838926174496645,
+        "f1": 0.6,
+        "correct": 87,
+        "predicted": 141,
+        "gold": 149
+      },
+      "runtime_summary": {
+        "sentences": 40,
+        "wall_elapsed_seconds": 279.884,
+        "sum_sentence_latency_seconds": 279.871,
+        "mean_latency_s": 6.9968,
+        "median_latency_s": 6.3377,
+        "p95_latency_s": 13.1099,
+        "sentences_per_minute": 8.58,
+        "peak_vram_mb": 3100.75,
+        "mean_prompt_tokens": 1488.05,
+        "mean_completion_tokens": 79.78,
+        "fallback_all_o_rate": 0.0,
+        "invalid_json_rate": 0.0,
+        "empty_response_rate": 0.0,
+        "truncated_response_rate": 0.0
+      },
+      "audit_totals": {
+        "accepted_entities": 141,
+        "duplicates_dropped": 0,
+        "invalid_indices_dropped": 0,
+        "invalid_spans_dropped": 0,
+        "overlaps_dropped": 3,
+        "text_mismatch_warnings": 0,
+        "underscore_normalized_matches": 0,
+        "unknown_types_dropped": 9,
+        "unmatched_text_dropped": 14
+      }
+    },
+    "qwen25_7b_ollama_q4km": {
+      "micro": {
+        "precision": 0.545,
+        "recall": 0.7315436241610739,
+        "f1": 0.6246418338108883,
+        "correct": 109,
+        "predicted": 200,
+        "gold": 149
+      },
+      "runtime_summary": {
+        "sentences": 40,
+        "wall_elapsed_seconds": 180.869,
+        "sum_sentence_latency_seconds": 180.862,
+        "mean_latency_s": 4.5216,
+        "median_latency_s": 4.1751,
+        "p95_latency_s": 6.3908,
+        "sentences_per_minute": 13.27,
+        "peak_vram_mb": 4535.1,
+        "mean_prompt_tokens": 1488.15,
+        "mean_completion_tokens": 97.38,
+        "fallback_all_o_rate": 0.0,
+        "invalid_json_rate": 0.0,
+        "empty_response_rate": 0.0,
+        "truncated_response_rate": 0.0
+      },
+      "audit_totals": {
+        "accepted_entities": 200,
+        "duplicates_dropped": 0,
+        "invalid_indices_dropped": 0,
+        "invalid_spans_dropped": 0,
+        "overlaps_dropped": 0,
+        "retries": 0,
+        "text_mismatch_warnings": 0,
+        "underscore_normalized_matches": 1,
+        "unknown_types_dropped": 0,
+        "unmatched_text_dropped": 3
+      }
+    }
+  }
+}

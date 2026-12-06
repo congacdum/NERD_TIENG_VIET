@@ -19,18 +19,21 @@ def set_seed(seed):
 
 
 def entities(tags):
-    """Return (type, start, end-exclusive); invalid I starts a new span."""
+    """Return strict IOB2 (type, start, end-exclusive) spans; orphan I- tags do not start spans."""
     spans = []
-    kind = None
-    start = None
-    for i, tag in enumerate(list(tags) + ["O"]):
-        prefix, _, current = tag.partition("-")
-        continues = prefix == "I" and kind == current
-        if kind is not None and not continues:
-            spans.append((kind, start, i))
-            kind = None
-        if prefix == "B" or (prefix == "I" and not continues):
-            kind, start = current, i
+    n = len(tags)
+    i = 0
+    while i < n:
+        tag = tags[i]
+        if tag.startswith("B-"):
+            kind = tag[2:]
+            j = i + 1
+            while j < n and tags[j] == f"I-{kind}":
+                j += 1
+            spans.append((kind, i, j))
+            i = j
+        else:
+            i += 1
     return spans
 
 

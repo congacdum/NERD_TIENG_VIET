@@ -3,6 +3,10 @@
 /checkpoints/
 /baseline_bilstm_crf/
 /_github_sync/
+/_integration_outputs/
+/_verification_outputs/
+/runs/
+*.zip
 *.pt
 *.pth
 *.ckpt
@@ -10,6 +14,8 @@
 
 # Outputs that may contain source tokens, labels or vocabulary
 *.jsonl
+**/*_progress.jsonl
+**/raw_responses*.jsonl
 **/predictions*.json
 **/error_summary*.json
 **/error_examples*.json

@@ -2,12 +2,22 @@
 
 from __future__ import annotations
 
+import os
+import sys
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 import matplotlib
 
-matplotlib.use("Agg")
+def _ensure_headless_backend() -> None:
+    """Use non-interactive Agg backend in headless terminal/test runs without overriding Jupyter inline."""
+    if "ipykernel" not in sys.modules and not os.environ.get("MPLBACKEND"):
+        _backend = matplotlib.get_backend().lower()
+        if "inline" not in _backend and "agg" not in _backend:
+            matplotlib.use("Agg", force=True)
+
+
+_ensure_headless_backend()
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -55,10 +65,10 @@ def plot_overall_comparison(
     ax.set_xticks(x)
     ax.set_xticklabels(models)
     ax.set_ylabel("Điểm số (%)")
-    ax.set_ylim(0, 108)
-    ax.set_title(title)
+    ax.set_ylim(0, 110)
+    ax.set_title(title, pad=26)
     ax.grid(axis="y", linestyle="--", alpha=0.4)
-    ax.legend(loc="lower right")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, frameon=False)
     return _finalize_figure(fig, output_path)
 
 
@@ -114,10 +124,10 @@ def plot_per_type_f1(
     ax.set_yticklabels(y_labels)
     ax.invert_yaxis()
     ax.set_xlabel("Entity F1 (%)")
-    ax.set_xlim(0, 112)
-    ax.set_title(title)
+    ax.set_xlim(0, 114)
+    ax.set_title(title, pad=26)
     ax.grid(axis="x", linestyle="--", alpha=0.4)
-    ax.legend(loc="lower right")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=min(len(models), 3), frameon=False)
     return _finalize_figure(fig, output_path)
 
 

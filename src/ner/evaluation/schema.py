@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable, Iterable, Sequence
 
 PHONER_ENTITY_TYPES: tuple[str, ...] = (
     "AGE",
@@ -88,6 +88,33 @@ def sha256_file(path: str | Path) -> str:
         for chunk in iter(lambda: handle.read(65536), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def sha256_canonical_lf(path: str | Path) -> str:
+    """Compute SHA-256 hex digest after normalizing CRLF/CR line endings to LF."""
+    raw = Path(path).read_bytes()
+    canonical = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def compute_sentence_ids_fingerprint(sentence_ids: Sequence[int]) -> str:
+    """Compute a deterministic SHA-256 fingerprint over a sorted sentence ID sequence."""
+    normalized = sorted(int(sid) for sid in sentence_ids)
+    payload = json.dumps(normalized, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def normalize_evaluation_protocol(protocol: Any) -> dict[str, str] | None:
+    """Normalize supported evaluation_protocol representations to the canonical dict."""
+    if protocol is None:
+        return None
+    if isinstance(protocol, str):
+        if protocol == "entity_level_strict_iob2_micro_f1":
+            return dict(EVALUATION_PROTOCOL)
+        raise ValueError(f"Unsupported evaluation_protocol string: {protocol!r}")
+    if isinstance(protocol, dict):
+        return {str(k): str(v) for k, v in protocol.items()}
+    raise ValueError(f"Unsupported evaluation_protocol type: {type(protocol).__name__}")
 
 
 def load_official_split(path: str | Path) -> list[dict[str, Any]]:

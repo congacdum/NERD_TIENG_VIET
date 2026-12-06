@@ -1,0 +1,38 @@
+{
+  "sentences": 100,
+  "audit_totals": {
+    "accepted_entities": 79,
+    "duplicates_dropped": 0,
+    "fallback_all_o": 72,
+    "invalid_indices_dropped": 0,
+    "invalid_json": 72,
+    "invalid_spans_dropped": 0,
+    "overlaps_dropped": 0,
+    "text_mismatch_warnings": 59,
+    "unknown_types_dropped": 11
+  },
+  "validation_summary": {
+    "total_official_sentences": 3000,
+    "target_sentences": 100,
+    "total_prediction_rows": 100,
+    "evaluated_sentences": 100,
+    "out_of_order_rows": 0,
+    "subset_mode": true,
+    "missing_policy": "raise",
+    "invalid_prediction_policy": "raise",
+    "duplicate_sentence_id_count": 0,
+    "unknown_sentence_id_count": 0,
+    "missing_sentence_id_count": 0,
+    "schema_error_count": 0,
+    "token_mismatch_count": 0,
+    "gold_label_mismatch_count": 0,
+    "length_mismatch_count": 0,
+    "unknown_pred_label_count": 0,
+    "bio_violation_sentences": 0,
+    "bio_violation_count": 0,
+    "orphan_token_count": 0,
+    "invalid_transition_count": 0,
+    "policy_action_count": 0,
+    "policy_actions": []
+  }
+}

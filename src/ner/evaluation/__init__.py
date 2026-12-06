@@ -13,6 +13,7 @@ from .analysis import (
 from .metrics import (
     build_metrics_artifact,
     compute_metrics,
+    compute_oov_metrics,
     extract_iob2_strict_entities,
     verify_with_seqeval,
 )
@@ -26,11 +27,14 @@ from .schema import (
     PHONER_ALL_BIO_LABELS,
     PHONER_ENTITY_TYPES,
     PHONER_MANIFEST_LABELS,
+    compute_sentence_ids_fingerprint,
     entity_types_from_labels,
     load_json,
     load_official_split,
     load_predictions_jsonl,
+    normalize_evaluation_protocol,
     save_json,
+    sha256_canonical_lf,
     sha256_file,
 )
 from .validator import (
@@ -38,6 +42,7 @@ from .validator import (
     PredictionValidationError,
     ValidationReport,
     align_and_validate,
+    count_invalid_bio_transitions,
     find_bio_violations,
 )
 
@@ -57,6 +62,9 @@ __all__ = [
     "compare_model_errors",
     "compare_models",
     "compute_metrics",
+    "compute_oov_metrics",
+    "compute_sentence_ids_fingerprint",
+    "count_invalid_bio_transitions",
     "entity_types_from_labels",
     "extract_iob2_strict_entities",
     "filter_rows_by_ids",
@@ -64,12 +72,14 @@ __all__ = [
     "load_json",
     "load_official_split",
     "load_predictions_jsonl",
+    "normalize_evaluation_protocol",
     "plot_error_breakdown",
     "plot_overall_comparison",
     "plot_per_type_f1",
     "render_comparison_markdown",
     "save_json",
     "select_subset",
+    "sha256_canonical_lf",
     "sha256_file",
     "verify_with_seqeval",
 ]

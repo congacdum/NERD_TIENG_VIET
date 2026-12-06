@@ -1,0 +1,95 @@
+{
+  "micro": {
+    "precision": 0.9363636363636364,
+    "recall": 0.9128248828291435,
+    "f1": 0.9244444444444445,
+    "correct": 10712,
+    "predicted": 11440,
+    "gold": 11735
+  },
+  "per_type": {
+    "AGE": {
+      "precision": 0.9568965517241379,
+      "recall": 0.9536082474226805,
+      "f1": 0.955249569707401,
+      "correct": 555,
+      "predicted": 580,
+      "gold": 582
+    },
+    "DATE": {
+      "precision": 0.9674940898345153,
+      "recall": 0.9897218863361548,
+      "f1": 0.9784817692767483,
+      "correct": 1637,
+      "predicted": 1692,
+      "gold": 1654
+    },
+    "GENDER": {
+      "precision": 0.948051948051948,
+      "recall": 0.948051948051948,
+      "f1": 0.948051948051948,
+      "correct": 438,
+      "predicted": 462,
+      "gold": 462
+    },
+    "JOB": {
+      "precision": 0.7586206896551724,
+      "recall": 0.5086705202312138,
+      "f1": 0.6089965397923875,
+      "correct": 88,
+      "predicted": 116,
+      "gold": 173
+    },
+    "LOCATION": {
+      "precision": 0.9297052154195011,
+      "recall": 0.9232154920063049,
+      "f1": 0.9264489888148232,
+      "correct": 4100,
+      "predicted": 4410,
+      "gold": 4441
+    },
+    "NAME": {
+      "precision": 0.9479166666666666,
+      "recall": 0.8584905660377359,
+      "f1": 0.9009900990099009,
+      "correct": 273,
+      "predicted": 288,
+      "gold": 318
+    },
+    "ORGANIZATION": {
+      "precision": 0.8529014844804319,
+      "recall": 0.8197146562905318,
+      "f1": 0.835978835978836,
+      "correct": 632,
+      "predicted": 741,
+      "gold": 771
+    },
+    "PATIENT_ID": {
+      "precision": 0.9780439121756487,
+      "recall": 0.9775561097256857,
+      "f1": 0.9777999501122474,
+      "correct": 1960,
+      "predicted": 2004,
+      "gold": 2005
+    },
+    "SYMPTOM_AND_DISEASE": {
+      "precision": 0.8875,
+      "recall": 0.75,
+      "f1": 0.8129770992366412,
+      "correct": 852,
+      "predicted": 960,
+      "gold": 1136
+    },
+    "TRANSPORTATION": {
+      "precision": 0.946524064171123,
+      "recall": 0.917098445595855,
+      "f1": 0.9315789473684212,
+      "correct": 177,
+      "predicted": 187,
+      "gold": 193
+    }
+  },
+  "checkpoint": "checkpoints/bilstm_crf/syllable_full_seed42/best.pt",
+  "data_file": "data/PhoNER_COVID19/data/syllable/test_syllable.json",
+  "sentences": 3000
+}

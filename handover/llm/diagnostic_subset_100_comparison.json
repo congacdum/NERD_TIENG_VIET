@@ -1,0 +1,629 @@
+{
+  "split": "test subset diagnostic (n=100, stratified, seed=42)",
+  "sentences": 100,
+  "identity_verified": true,
+  "models": [
+    "Qwen2.5-1.5B (Phase 10B failed)",
+    "Qwen2.5-1.5B FP16 (corrected)",
+    "Qwen2.5-7B Ollama (Q4_K_M)",
+    "BiLSTM-CRF (No Char)",
+    "BiLSTM-CRF (Full + Char CNN)",
+    "PhoBERT-base v1"
+  ],
+  "overall": [
+    {
+      "model": "Qwen2.5-1.5B (Phase 10B failed)",
+      "model_id": "qwen25_1p5b_fewshot_seed42",
+      "split": "test subset diagnostic (n=100, stratified, seed=42)",
+      "sentences": 100,
+      "precision": 0.10126582278481013,
+      "recall": 0.0223463687150838,
+      "f1": 0.036613272311212815,
+      "correct": 8,
+      "predicted": 79,
+      "gold": 358
+    },
+    {
+      "model": "Qwen2.5-1.5B FP16 (corrected)",
+      "model_id": "qwen25_1p5b_fp16_corrected",
+      "split": "test subset diagnostic (n=100, stratified, seed=42)",
+      "sentences": 100,
+      "precision": 0.5793871866295265,
+      "recall": 0.5810055865921788,
+      "f1": 0.580195258019526,
+      "correct": 208,
+      "predicted": 359,
+      "gold": 358
+    },
+    {
+      "model": "Qwen2.5-7B Ollama (Q4_K_M)",
+      "model_id": "qwen25_7b_ollama_q4km",
+      "split": "test subset diagnostic (n=100, stratified, seed=42)",
+      "sentences": 100,
+      "precision": 0.5196850393700787,
+      "recall": 0.7374301675977654,
+      "f1": 0.6096997690531178,
+      "correct": 264,
+      "predicted": 508,
+      "gold": 358
+    },
+    {
+      "model": "BiLSTM-CRF (No Char)",
+      "model_id": "bilstm_crf_no_char_seed42",
+      "split": "test subset diagnostic (n=100, stratified, seed=42)",
+      "sentences": 100,
+      "precision": 0.8895184135977338,
+      "recall": 0.8770949720670391,
+      "f1": 0.8832630098452884,
+      "correct": 314,
+      "predicted": 353,
+      "gold": 358
+    },
+    {
+      "model": "BiLSTM-CRF (Full + Char CNN)",
+      "model_id": "bilstm_crf_char_cnn_seed42",
+      "split": "test subset diagnostic (n=100, stratified, seed=42)",
+      "sentences": 100,
+      "precision": 0.9533527696793003,
+      "recall": 0.9134078212290503,
+      "f1": 0.9329529243937233,
+      "correct": 327,
+      "predicted": 343,
+      "gold": 358
+    },
+    {
+      "model": "PhoBERT-base v1",
+      "model_id": "phobert_base_v1_seed42_r01",
+      "split": "test subset diagnostic (n=100, stratified, seed=42)",
+      "sentences": 100,
+      "precision": 0.9501385041551247,
+      "recall": 0.9581005586592178,
+      "f1": 0.9541029207232266,
+      "correct": 343,
+      "predicted": 361,
+      "gold": 358
+    }
+  ],
+  "per_type": [
+    {
+      "entity_type": "AGE",
+      "gold_support": 20,
+      "models": {
+        "Qwen2.5-1.5B (Phase 10B failed)": {
+          "precision": 0.2857142857142857,
+          "recall": 0.1,
+          "f1": 0.14814814814814817,
+          "correct": 2,
+          "predicted": 7,
+          "gold": 20
+        },
+        "Qwen2.5-1.5B FP16 (corrected)": {
+          "precision": 0.6538461538461539,
+          "recall": 0.85,
+          "f1": 0.7391304347826088,
+          "correct": 17,
+          "predicted": 26,
+          "gold": 20
+        },
+        "Qwen2.5-7B Ollama (Q4_K_M)": {
+          "precision": 0.5555555555555556,
+          "recall": 1.0,
+          "f1": 0.7142857142857143,
+          "correct": 20,
+          "predicted": 36,
+          "gold": 20
+        },
+        "BiLSTM-CRF (No Char)": {
+          "precision": 0.7916666666666666,
+          "recall": 0.95,
+          "f1": 0.8636363636363635,
+          "correct": 19,
+          "predicted": 24,
+          "gold": 20
+        },
+        "BiLSTM-CRF (Full + Char CNN)": {
+          "precision": 1.0,
+          "recall": 0.95,
+          "f1": 0.9743589743589743,
+          "correct": 19,
+          "predicted": 19,
+          "gold": 20
+        },
+        "PhoBERT-base v1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "correct": 20,
+          "predicted": 20,
+          "gold": 20
+        }
+      }
+    },
+    {
+      "entity_type": "DATE",
+      "gold_support": 44,
+      "models": {
+        "Qwen2.5-1.5B (Phase 10B failed)": {
+          "precision": 0.05,
+          "recall": 0.022727272727272728,
+          "f1": 0.03125000000000001,
+          "correct": 1,
+          "predicted": 20,
+          "gold": 44
+        },
+        "Qwen2.5-1.5B FP16 (corrected)": {
+          "precision": 0.8928571428571429,
+          "recall": 0.5681818181818182,
+          "f1": 0.6944444444444445,
+          "correct": 25,
+          "predicted": 28,
+          "gold": 44
+        },
+        "Qwen2.5-7B Ollama (Q4_K_M)": {
+          "precision": 0.8571428571428571,
+          "recall": 0.9545454545454546,
+          "f1": 0.9032258064516128,
+          "correct": 42,
+          "predicted": 49,
+          "gold": 44
+        },
+        "BiLSTM-CRF (No Char)": {
+          "precision": 0.9361702127659575,
+          "recall": 1.0,
+          "f1": 0.967032967032967,
+          "correct": 44,
+          "predicted": 47,
+          "gold": 44
+        },
+        "BiLSTM-CRF (Full + Char CNN)": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "correct": 44,
+          "predicted": 44,
+          "gold": 44
+        },
+        "PhoBERT-base v1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "correct": 44,
+          "predicted": 44,
+          "gold": 44
+        }
+      }
+    },
+    {
+      "entity_type": "GENDER",
+      "gold_support": 13,
+      "models": {
+        "Qwen2.5-1.5B (Phase 10B failed)": {
+          "precision": 0.2,
+          "recall": 0.07692307692307693,
+          "f1": 0.1111111111111111,
+          "correct": 1,
+          "predicted": 5,
+          "gold": 13
+        },
+        "Qwen2.5-1.5B FP16 (corrected)": {
+          "precision": 0.6842105263157895,
+          "recall": 1.0,
+          "f1": 0.8125000000000001,
+          "correct": 13,
+          "predicted": 19,
+          "gold": 13
+        },
+        "Qwen2.5-7B Ollama (Q4_K_M)": {
+          "precision": 0.6,
+          "recall": 0.9230769230769231,
+          "f1": 0.7272727272727274,
+          "correct": 12,
+          "predicted": 20,
+          "gold": 13
+        },
+        "BiLSTM-CRF (No Char)": {
+          "precision": 0.6875,
+          "recall": 0.8461538461538461,
+          "f1": 0.7586206896551724,
+          "correct": 11,
+          "predicted": 16,
+          "gold": 13
+        },
+        "BiLSTM-CRF (Full + Char CNN)": {
+          "precision": 0.9166666666666666,
+          "recall": 0.8461538461538461,
+          "f1": 0.8799999999999999,
+          "correct": 11,
+          "predicted": 12,
+          "gold": 13
+        },
+        "PhoBERT-base v1": {
+          "precision": 0.9285714285714286,
+          "recall": 1.0,
+          "f1": 0.962962962962963,
+          "correct": 13,
+          "predicted": 14,
+          "gold": 13
+        }
+      }
+    },
+    {
+      "entity_type": "JOB",
+      "gold_support": 6,
+      "models": {
+        "Qwen2.5-1.5B (Phase 10B failed)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 6
+        },
+        "Qwen2.5-1.5B FP16 (corrected)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 5,
+          "gold": 6
+        },
+        "Qwen2.5-7B Ollama (Q4_K_M)": {
+          "precision": 0.08333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.13333333333333333,
+          "correct": 2,
+          "predicted": 24,
+          "gold": 6
+        },
+        "BiLSTM-CRF (No Char)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 2,
+          "gold": 6
+        },
+        "BiLSTM-CRF (Full + Char CNN)": {
+          "precision": 0.25,
+          "recall": 0.16666666666666666,
+          "f1": 0.2,
+          "correct": 1,
+          "predicted": 4,
+          "gold": 6
+        },
+        "PhoBERT-base v1": {
+          "precision": 0.625,
+          "recall": 0.8333333333333334,
+          "f1": 0.7142857142857143,
+          "correct": 5,
+          "predicted": 8,
+          "gold": 6
+        }
+      }
+    },
+    {
+      "entity_type": "LOCATION",
+      "gold_support": 144,
+      "models": {
+        "Qwen2.5-1.5B (Phase 10B failed)": {
+          "precision": 0.1875,
+          "recall": 0.020833333333333332,
+          "f1": 0.0375,
+          "correct": 3,
+          "predicted": 16,
+          "gold": 144
+        },
+        "Qwen2.5-1.5B FP16 (corrected)": {
+          "precision": 0.85,
+          "recall": 0.5902777777777778,
+          "f1": 0.6967213114754099,
+          "correct": 85,
+          "predicted": 100,
+          "gold": 144
+        },
+        "Qwen2.5-7B Ollama (Q4_K_M)": {
+          "precision": 0.8062015503875969,
+          "recall": 0.7222222222222222,
+          "f1": 0.7619047619047619,
+          "correct": 104,
+          "predicted": 129,
+          "gold": 144
+        },
+        "BiLSTM-CRF (No Char)": {
+          "precision": 0.8993288590604027,
+          "recall": 0.9305555555555556,
+          "f1": 0.9146757679180888,
+          "correct": 134,
+          "predicted": 149,
+          "gold": 144
+        },
+        "BiLSTM-CRF (Full + Char CNN)": {
+          "precision": 0.9459459459459459,
+          "recall": 0.9722222222222222,
+          "f1": 0.9589041095890412,
+          "correct": 140,
+          "predicted": 148,
+          "gold": 144
+        },
+        "PhoBERT-base v1": {
+          "precision": 0.9655172413793104,
+          "recall": 0.9722222222222222,
+          "f1": 0.9688581314878894,
+          "correct": 140,
+          "predicted": 145,
+          "gold": 144
+        }
+      }
+    },
+    {
+      "entity_type": "NAME",
+      "gold_support": 12,
+      "models": {
+        "Qwen2.5-1.5B (Phase 10B failed)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 3,
+          "gold": 12
+        },
+        "Qwen2.5-1.5B FP16 (corrected)": {
+          "precision": 0.27586206896551724,
+          "recall": 0.6666666666666666,
+          "f1": 0.3902439024390244,
+          "correct": 8,
+          "predicted": 29,
+          "gold": 12
+        },
+        "Qwen2.5-7B Ollama (Q4_K_M)": {
+          "precision": 0.14634146341463414,
+          "recall": 0.5,
+          "f1": 0.22641509433962262,
+          "correct": 6,
+          "predicted": 41,
+          "gold": 12
+        },
+        "BiLSTM-CRF (No Char)": {
+          "precision": 0.7777777777777778,
+          "recall": 0.5833333333333334,
+          "f1": 0.6666666666666666,
+          "correct": 7,
+          "predicted": 9,
+          "gold": 12
+        },
+        "BiLSTM-CRF (Full + Char CNN)": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "correct": 9,
+          "predicted": 9,
+          "gold": 12
+        },
+        "PhoBERT-base v1": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1": 0.8799999999999999,
+          "correct": 11,
+          "predicted": 13,
+          "gold": 12
+        }
+      }
+    },
+    {
+      "entity_type": "ORGANIZATION",
+      "gold_support": 25,
+      "models": {
+        "Qwen2.5-1.5B (Phase 10B failed)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 5,
+          "gold": 25
+        },
+        "Qwen2.5-1.5B FP16 (corrected)": {
+          "precision": 0.2222222222222222,
+          "recall": 0.4,
+          "f1": 0.2857142857142857,
+          "correct": 10,
+          "predicted": 45,
+          "gold": 25
+        },
+        "Qwen2.5-7B Ollama (Q4_K_M)": {
+          "precision": 0.30357142857142855,
+          "recall": 0.68,
+          "f1": 0.4197530864197531,
+          "correct": 17,
+          "predicted": 56,
+          "gold": 25
+        },
+        "BiLSTM-CRF (No Char)": {
+          "precision": 0.95,
+          "recall": 0.76,
+          "f1": 0.8444444444444444,
+          "correct": 19,
+          "predicted": 20,
+          "gold": 25
+        },
+        "BiLSTM-CRF (Full + Char CNN)": {
+          "precision": 0.95,
+          "recall": 0.76,
+          "f1": 0.8444444444444444,
+          "correct": 19,
+          "predicted": 20,
+          "gold": 25
+        },
+        "PhoBERT-base v1": {
+          "precision": 0.95,
+          "recall": 0.76,
+          "f1": 0.8444444444444444,
+          "correct": 19,
+          "predicted": 20,
+          "gold": 25
+        }
+      }
+    },
+    {
+      "entity_type": "PATIENT_ID",
+      "gold_support": 51,
+      "models": {
+        "Qwen2.5-1.5B (Phase 10B failed)": {
+          "precision": 0.058823529411764705,
+          "recall": 0.0196078431372549,
+          "f1": 0.029411764705882353,
+          "correct": 1,
+          "predicted": 17,
+          "gold": 51
+        },
+        "Qwen2.5-1.5B FP16 (corrected)": {
+          "precision": 0.7083333333333334,
+          "recall": 0.6666666666666666,
+          "f1": 0.6868686868686869,
+          "correct": 34,
+          "predicted": 48,
+          "gold": 51
+        },
+        "Qwen2.5-7B Ollama (Q4_K_M)": {
+          "precision": 0.43548387096774194,
+          "recall": 0.5294117647058824,
+          "f1": 0.4778761061946903,
+          "correct": 27,
+          "predicted": 62,
+          "gold": 51
+        },
+        "BiLSTM-CRF (No Char)": {
+          "precision": 0.9433962264150944,
+          "recall": 0.9803921568627451,
+          "f1": 0.9615384615384616,
+          "correct": 50,
+          "predicted": 53,
+          "gold": 51
+        },
+        "BiLSTM-CRF (Full + Char CNN)": {
+          "precision": 0.9803921568627451,
+          "recall": 0.9803921568627451,
+          "f1": 0.9803921568627451,
+          "correct": 50,
+          "predicted": 51,
+          "gold": 51
+        },
+        "PhoBERT-base v1": {
+          "precision": 0.9615384615384616,
+          "recall": 0.9803921568627451,
+          "f1": 0.970873786407767,
+          "correct": 50,
+          "predicted": 52,
+          "gold": 51
+        }
+      }
+    },
+    {
+      "entity_type": "SYMPTOM_AND_DISEASE",
+      "gold_support": 37,
+      "models": {
+        "Qwen2.5-1.5B (Phase 10B failed)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 5,
+          "gold": 37
+        },
+        "Qwen2.5-1.5B FP16 (corrected)": {
+          "precision": 0.24,
+          "recall": 0.32432432432432434,
+          "f1": 0.27586206896551724,
+          "correct": 12,
+          "predicted": 50,
+          "gold": 37
+        },
+        "Qwen2.5-7B Ollama (Q4_K_M)": {
+          "precision": 0.3670886075949367,
+          "recall": 0.7837837837837838,
+          "f1": 0.5,
+          "correct": 29,
+          "predicted": 79,
+          "gold": 37
+        },
+        "BiLSTM-CRF (No Char)": {
+          "precision": 0.9259259259259259,
+          "recall": 0.6756756756756757,
+          "f1": 0.7812500000000001,
+          "correct": 25,
+          "predicted": 27,
+          "gold": 37
+        },
+        "BiLSTM-CRF (Full + Char CNN)": {
+          "precision": 0.9333333333333333,
+          "recall": 0.7567567567567568,
+          "f1": 0.835820895522388,
+          "correct": 28,
+          "predicted": 30,
+          "gold": 37
+        },
+        "PhoBERT-base v1": {
+          "precision": 0.8974358974358975,
+          "recall": 0.9459459459459459,
+          "f1": 0.9210526315789475,
+          "correct": 35,
+          "predicted": 39,
+          "gold": 37
+        }
+      }
+    },
+    {
+      "entity_type": "TRANSPORTATION",
+      "gold_support": 6,
+      "models": {
+        "Qwen2.5-1.5B (Phase 10B failed)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 1,
+          "gold": 6
+        },
+        "Qwen2.5-1.5B FP16 (corrected)": {
+          "precision": 0.4444444444444444,
+          "recall": 0.6666666666666666,
+          "f1": 0.5333333333333333,
+          "correct": 4,
+          "predicted": 9,
+          "gold": 6
+        },
+        "Qwen2.5-7B Ollama (Q4_K_M)": {
+          "precision": 0.4166666666666667,
+          "recall": 0.8333333333333334,
+          "f1": 0.5555555555555556,
+          "correct": 5,
+          "predicted": 12,
+          "gold": 6
+        },
+        "BiLSTM-CRF (No Char)": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1": 0.8333333333333334,
+          "correct": 5,
+          "predicted": 6,
+          "gold": 6
+        },
+        "BiLSTM-CRF (Full + Char CNN)": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "correct": 6,
+          "predicted": 6,
+          "gold": 6
+        },
+        "PhoBERT-base v1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "correct": 6,
+          "predicted": 6,
+          "gold": 6
+        }
+      }
+    }
+  ]
+}

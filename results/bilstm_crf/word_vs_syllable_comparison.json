@@ -1,0 +1,1082 @@
+{
+  "native_test_comparison": {
+    "word_full": {
+      "sentences": 3000,
+      "micro": {
+        "precision": 0.9392129304286718,
+        "recall": 0.9111205794631444,
+        "f1": 0.9249535014490246,
+        "correct": 10692,
+        "predicted": 11384,
+        "gold": 11735
+      },
+      "macro": {
+        "precision": 0.9302076012074385,
+        "recall": 0.8507759853055493,
+        "f1": 0.8853444751900399
+      },
+      "per_type": {
+        "AGE": {
+          "precision": 0.9715302491103203,
+          "recall": 0.9381443298969072,
+          "f1": 0.9545454545454546,
+          "correct": 546,
+          "predicted": 562,
+          "gold": 582
+        },
+        "DATE": {
+          "precision": 0.9726027397260274,
+          "recall": 0.9873035066505441,
+          "f1": 0.9798979897989799,
+          "correct": 1633,
+          "predicted": 1679,
+          "gold": 1654
+        },
+        "GENDER": {
+          "precision": 0.9652777777777778,
+          "recall": 0.9025974025974026,
+          "f1": 0.9328859060402686,
+          "correct": 417,
+          "predicted": 432,
+          "gold": 462
+        },
+        "JOB": {
+          "precision": 0.7452830188679245,
+          "recall": 0.45664739884393063,
+          "f1": 0.5663082437275986,
+          "correct": 79,
+          "predicted": 106,
+          "gold": 173
+        },
+        "LOCATION": {
+          "precision": 0.9168882978723404,
+          "recall": 0.9315469488853861,
+          "f1": 0.9241594996090695,
+          "correct": 4137,
+          "predicted": 4512,
+          "gold": 4441
+        },
+        "NAME": {
+          "precision": 0.9672727272727273,
+          "recall": 0.8364779874213837,
+          "f1": 0.8971332209106239,
+          "correct": 266,
+          "predicted": 275,
+          "gold": 318
+        },
+        "ORGANIZATION": {
+          "precision": 0.9004392386530015,
+          "recall": 0.7976653696498055,
+          "f1": 0.8459422283356259,
+          "correct": 615,
+          "predicted": 683,
+          "gold": 771
+        },
+        "PATIENT_ID": {
+          "precision": 0.9785429141716567,
+          "recall": 0.9780548628428928,
+          "f1": 0.978298827637815,
+          "correct": 1961,
+          "predicted": 2004,
+          "gold": 2005
+        },
+        "SYMPTOM_AND_DISEASE": {
+          "precision": 0.9062170706006323,
+          "recall": 0.7570422535211268,
+          "f1": 0.8249400479616307,
+          "correct": 860,
+          "predicted": 949,
+          "gold": 1136
+        },
+        "TRANSPORTATION": {
+          "precision": 0.978021978021978,
+          "recall": 0.9222797927461139,
+          "f1": 0.9493333333333334,
+          "correct": 178,
+          "predicted": 182,
+          "gold": 193
+        }
+      },
+      "validation_summary": {
+        "total_official_sentences": 3000,
+        "target_sentences": 3000,
+        "total_prediction_rows": 3000,
+        "evaluated_sentences": 3000,
+        "out_of_order_rows": 0,
+        "subset_mode": false,
+        "missing_policy": "raise",
+        "invalid_prediction_policy": "raise",
+        "duplicate_sentence_id_count": 0,
+        "unknown_sentence_id_count": 0,
+        "missing_sentence_id_count": 0,
+        "schema_error_count": 0,
+        "token_mismatch_count": 0,
+        "gold_label_mismatch_count": 0,
+        "length_mismatch_count": 0,
+        "unknown_pred_label_count": 0,
+        "bio_violation_sentences": 0,
+        "bio_violation_count": 0,
+        "orphan_token_count": 0,
+        "invalid_transition_count": 0,
+        "policy_action_count": 0,
+        "policy_actions": []
+      }
+    },
+    "syllable_full": {
+      "sentences": 3000,
+      "micro": {
+        "precision": 0.9363636363636364,
+        "recall": 0.9128248828291435,
+        "f1": 0.9244444444444445,
+        "correct": 10712,
+        "predicted": 11440,
+        "gold": 11735
+      },
+      "macro": {
+        "precision": 0.9173654622179145,
+        "recall": 0.864612787169811,
+        "f1": 0.8876553747349355
+      },
+      "per_type": {
+        "AGE": {
+          "precision": 0.9568965517241379,
+          "recall": 0.9536082474226805,
+          "f1": 0.955249569707401,
+          "correct": 555,
+          "predicted": 580,
+          "gold": 582
+        },
+        "DATE": {
+          "precision": 0.9674940898345153,
+          "recall": 0.9897218863361548,
+          "f1": 0.9784817692767483,
+          "correct": 1637,
+          "predicted": 1692,
+          "gold": 1654
+        },
+        "GENDER": {
+          "precision": 0.948051948051948,
+          "recall": 0.948051948051948,
+          "f1": 0.948051948051948,
+          "correct": 438,
+          "predicted": 462,
+          "gold": 462
+        },
+        "JOB": {
+          "precision": 0.7586206896551724,
+          "recall": 0.5086705202312138,
+          "f1": 0.6089965397923875,
+          "correct": 88,
+          "predicted": 116,
+          "gold": 173
+        },
+        "LOCATION": {
+          "precision": 0.9297052154195011,
+          "recall": 0.9232154920063049,
+          "f1": 0.9264489888148232,
+          "correct": 4100,
+          "predicted": 4410,
+          "gold": 4441
+        },
+        "NAME": {
+          "precision": 0.9479166666666666,
+          "recall": 0.8584905660377359,
+          "f1": 0.9009900990099009,
+          "correct": 273,
+          "predicted": 288,
+          "gold": 318
+        },
+        "ORGANIZATION": {
+          "precision": 0.8529014844804319,
+          "recall": 0.8197146562905318,
+          "f1": 0.835978835978836,
+          "correct": 632,
+          "predicted": 741,
+          "gold": 771
+        },
+        "PATIENT_ID": {
+          "precision": 0.9780439121756487,
+          "recall": 0.9775561097256857,
+          "f1": 0.9777999501122474,
+          "correct": 1960,
+          "predicted": 2004,
+          "gold": 2005
+        },
+        "SYMPTOM_AND_DISEASE": {
+          "precision": 0.8875,
+          "recall": 0.75,
+          "f1": 0.8129770992366412,
+          "correct": 852,
+          "predicted": 960,
+          "gold": 1136
+        },
+        "TRANSPORTATION": {
+          "precision": 0.946524064171123,
+          "recall": 0.917098445595855,
+          "f1": 0.9315789473684212,
+          "correct": 177,
+          "predicted": 187,
+          "gold": 193
+        }
+      },
+      "validation_summary": {
+        "total_official_sentences": 3000,
+        "target_sentences": 3000,
+        "total_prediction_rows": 3000,
+        "evaluated_sentences": 3000,
+        "out_of_order_rows": 0,
+        "subset_mode": false,
+        "missing_policy": "raise",
+        "invalid_prediction_policy": "raise",
+        "duplicate_sentence_id_count": 0,
+        "unknown_sentence_id_count": 0,
+        "missing_sentence_id_count": 0,
+        "schema_error_count": 0,
+        "token_mismatch_count": 0,
+        "gold_label_mismatch_count": 0,
+        "length_mismatch_count": 0,
+        "unknown_pred_label_count": 0,
+        "bio_violation_sentences": 0,
+        "bio_violation_count": 0,
+        "orphan_token_count": 0,
+        "invalid_transition_count": 0,
+        "policy_action_count": 0,
+        "policy_actions": []
+      },
+      "seqeval_verification": {
+        "verified": true,
+        "tolerance": 1e-12,
+        "micro_max_diff": 0.0,
+        "per_type_max_diff": 0.0,
+        "seqeval_micro": {
+          "precision": 0.9363636363636364,
+          "recall": 0.9128248828291435,
+          "f1": 0.9244444444444445
+        }
+      }
+    },
+    "note": "Native test_word.json and test_syllable.json differ slightly in gold entity count (11735 vs 11735). See common_syllable_test_all_3000 and common_syllable_test_exact_gold for common-coordinate comparisons."
+  },
+  "common_syllable_test_all_3000": {
+    "sentences": 3000,
+    "token_split_mismatches": 0,
+    "word_full_projected_to_syllable": {
+      "micro": {
+        "precision": 0.9385980323260716,
+        "recall": 0.9105240732850447,
+        "f1": 0.924347938924694,
+        "correct": 10685,
+        "predicted": 11384,
+        "gold": 11735
+      },
+      "macro": {
+        "precision": 0.9300524593634669,
+        "recall": 0.8506183631483776,
+        "f1": 0.8851881030242854
+      },
+      "per_type": {
+        "AGE": {
+          "precision": 0.9715302491103203,
+          "recall": 0.9381443298969072,
+          "f1": 0.9545454545454546,
+          "correct": 546,
+          "predicted": 562,
+          "gold": 582
+        },
+        "DATE": {
+          "precision": 0.9726027397260274,
+          "recall": 0.9873035066505441,
+          "f1": 0.9798979897989799,
+          "correct": 1633,
+          "predicted": 1679,
+          "gold": 1654
+        },
+        "GENDER": {
+          "precision": 0.9652777777777778,
+          "recall": 0.9025974025974026,
+          "f1": 0.9328859060402686,
+          "correct": 417,
+          "predicted": 432,
+          "gold": 462
+        },
+        "JOB": {
+          "precision": 0.7452830188679245,
+          "recall": 0.45664739884393063,
+          "f1": 0.5663082437275986,
+          "correct": 79,
+          "predicted": 106,
+          "gold": 173
+        },
+        "LOCATION": {
+          "precision": 0.9153368794326241,
+          "recall": 0.9299707273136681,
+          "f1": 0.9225957779515246,
+          "correct": 4130,
+          "predicted": 4512,
+          "gold": 4441
+        },
+        "NAME": {
+          "precision": 0.9672727272727273,
+          "recall": 0.8364779874213837,
+          "f1": 0.8971332209106239,
+          "correct": 266,
+          "predicted": 275,
+          "gold": 318
+        },
+        "ORGANIZATION": {
+          "precision": 0.9004392386530015,
+          "recall": 0.7976653696498055,
+          "f1": 0.8459422283356259,
+          "correct": 615,
+          "predicted": 683,
+          "gold": 771
+        },
+        "PATIENT_ID": {
+          "precision": 0.9785429141716567,
+          "recall": 0.9780548628428928,
+          "f1": 0.978298827637815,
+          "correct": 1961,
+          "predicted": 2004,
+          "gold": 2005
+        },
+        "SYMPTOM_AND_DISEASE": {
+          "precision": 0.9062170706006323,
+          "recall": 0.7570422535211268,
+          "f1": 0.8249400479616307,
+          "correct": 860,
+          "predicted": 949,
+          "gold": 1136
+        },
+        "TRANSPORTATION": {
+          "precision": 0.978021978021978,
+          "recall": 0.9222797927461139,
+          "f1": 0.9493333333333334,
+          "correct": 178,
+          "predicted": 182,
+          "gold": 193
+        }
+      }
+    },
+    "syllable_full": {
+      "micro": {
+        "precision": 0.9363636363636364,
+        "recall": 0.9128248828291435,
+        "f1": 0.9244444444444445,
+        "correct": 10712,
+        "predicted": 11440,
+        "gold": 11735
+      },
+      "macro": {
+        "precision": 0.9173654622179145,
+        "recall": 0.864612787169811,
+        "f1": 0.8876553747349355
+      },
+      "per_type": {
+        "AGE": {
+          "precision": 0.9568965517241379,
+          "recall": 0.9536082474226805,
+          "f1": 0.955249569707401,
+          "correct": 555,
+          "predicted": 580,
+          "gold": 582
+        },
+        "DATE": {
+          "precision": 0.9674940898345153,
+          "recall": 0.9897218863361548,
+          "f1": 0.9784817692767483,
+          "correct": 1637,
+          "predicted": 1692,
+          "gold": 1654
+        },
+        "GENDER": {
+          "precision": 0.948051948051948,
+          "recall": 0.948051948051948,
+          "f1": 0.948051948051948,
+          "correct": 438,
+          "predicted": 462,
+          "gold": 462
+        },
+        "JOB": {
+          "precision": 0.7586206896551724,
+          "recall": 0.5086705202312138,
+          "f1": 0.6089965397923875,
+          "correct": 88,
+          "predicted": 116,
+          "gold": 173
+        },
+        "LOCATION": {
+          "precision": 0.9297052154195011,
+          "recall": 0.9232154920063049,
+          "f1": 0.9264489888148232,
+          "correct": 4100,
+          "predicted": 4410,
+          "gold": 4441
+        },
+        "NAME": {
+          "precision": 0.9479166666666666,
+          "recall": 0.8584905660377359,
+          "f1": 0.9009900990099009,
+          "correct": 273,
+          "predicted": 288,
+          "gold": 318
+        },
+        "ORGANIZATION": {
+          "precision": 0.8529014844804319,
+          "recall": 0.8197146562905318,
+          "f1": 0.835978835978836,
+          "correct": 632,
+          "predicted": 741,
+          "gold": 771
+        },
+        "PATIENT_ID": {
+          "precision": 0.9780439121756487,
+          "recall": 0.9775561097256857,
+          "f1": 0.9777999501122474,
+          "correct": 1960,
+          "predicted": 2004,
+          "gold": 2005
+        },
+        "SYMPTOM_AND_DISEASE": {
+          "precision": 0.8875,
+          "recall": 0.75,
+          "f1": 0.8129770992366412,
+          "correct": 852,
+          "predicted": 960,
+          "gold": 1136
+        },
+        "TRANSPORTATION": {
+          "precision": 0.946524064171123,
+          "recall": 0.917098445595855,
+          "f1": 0.9315789473684212,
+          "correct": 177,
+          "predicted": 187,
+          "gold": 193
+        }
+      }
+    },
+    "delta_syllable_minus_word_f1": 9.7e-05,
+    "per_entity_f1_delta_syllable_minus_word": {
+      "AGE": 0.000704,
+      "DATE": -0.001416,
+      "GENDER": 0.015166,
+      "JOB": 0.042688,
+      "LOCATION": 0.003853,
+      "NAME": 0.003857,
+      "ORGANIZATION": -0.009963,
+      "PATIENT_ID": -0.000499,
+      "SYMPTOM_AND_DISEASE": -0.011963,
+      "TRANSPORTATION": -0.017754
+    }
+  },
+  "common_syllable_test_exact_gold": {
+    "sentences": 2986,
+    "annotation_boundary_diff_sentences": 14,
+    "annotation_boundary_diff_sentence_ids": [
+      2,
+      153,
+      328,
+      551,
+      584,
+      839,
+      866,
+      1780,
+      1851,
+      2402,
+      2507,
+      2552,
+      2576,
+      2825
+    ],
+    "word_full_projected_to_syllable": {
+      "micro": {
+        "precision": 0.9390880920761399,
+        "recall": 0.911254295532646,
+        "f1": 0.9249618487028559,
+        "correct": 10607,
+        "predicted": 11295,
+        "gold": 11640
+      },
+      "macro": {
+        "precision": 0.9304309046398342,
+        "recall": 0.8514344254913195,
+        "f1": 0.8856100873571136
+      },
+      "per_type": {
+        "AGE": {
+          "precision": 0.9712230215827338,
+          "recall": 0.9391304347826087,
+          "f1": 0.9549071618037135,
+          "correct": 540,
+          "predicted": 556,
+          "gold": 575
+        },
+        "DATE": {
+          "precision": 0.9724550898203593,
+          "recall": 0.9872340425531915,
+          "f1": 0.979788838612368,
+          "correct": 1624,
+          "predicted": 1670,
+          "gold": 1645
+        },
+        "GENDER": {
+          "precision": 0.9675174013921114,
+          "recall": 0.9144736842105263,
+          "f1": 0.9402480270574972,
+          "correct": 417,
+          "predicted": 431,
+          "gold": 456
+        },
+        "JOB": {
+          "precision": 0.7475728155339806,
+          "recall": 0.4502923976608187,
+          "f1": 0.5620437956204379,
+          "correct": 77,
+          "predicted": 103,
+          "gold": 171
+        },
+        "LOCATION": {
+          "precision": 0.9165734734958623,
+          "recall": 0.9311520109066121,
+          "f1": 0.9238052299368801,
+          "correct": 4098,
+          "predicted": 4471,
+          "gold": 4401
+        },
+        "NAME": {
+          "precision": 0.9671532846715328,
+          "recall": 0.8386075949367089,
+          "f1": 0.8983050847457629,
+          "correct": 265,
+          "predicted": 274,
+          "gold": 316
+        },
+        "ORGANIZATION": {
+          "precision": 0.8995568685376661,
+          "recall": 0.7971204188481675,
+          "f1": 0.8452463566967384,
+          "correct": 609,
+          "predicted": 677,
+          "gold": 764
+        },
+        "PATIENT_ID": {
+          "precision": 0.9783375314861461,
+          "recall": 0.9778449144008057,
+          "f1": 0.9780911609166456,
+          "correct": 1942,
+          "predicted": 1985,
+          "gold": 1986
+        },
+        "SYMPTOM_AND_DISEASE": {
+          "precision": 0.9060190073917634,
+          "recall": 0.7566137566137566,
+          "f1": 0.8246035559827006,
+          "correct": 858,
+          "predicted": 947,
+          "gold": 1134
+        },
+        "TRANSPORTATION": {
+          "precision": 0.9779005524861878,
+          "recall": 0.921875,
+          "f1": 0.9490616621983914,
+          "correct": 177,
+          "predicted": 181,
+          "gold": 192
+        }
+      }
+    },
+    "syllable_full": {
+      "micro": {
+        "precision": 0.9361889652741054,
+        "recall": 0.9125429553264605,
+        "f1": 0.9242147394065954,
+        "correct": 10622,
+        "predicted": 11346,
+        "gold": 11640
+      },
+      "macro": {
+        "precision": 0.9167187723708056,
+        "recall": 0.8637616440269552,
+        "f1": 0.8868532742551165
+      },
+      "per_type": {
+        "AGE": {
+          "precision": 0.956369982547993,
+          "recall": 0.9530434782608695,
+          "f1": 0.9547038327526133,
+          "correct": 548,
+          "predicted": 573,
+          "gold": 575
+        },
+        "DATE": {
+          "precision": 0.9678953626634959,
+          "recall": 0.9896656534954408,
+          "f1": 0.9786594529606253,
+          "correct": 1628,
+          "predicted": 1682,
+          "gold": 1645
+        },
+        "GENDER": {
+          "precision": 0.9473684210526315,
+          "recall": 0.9473684210526315,
+          "f1": 0.9473684210526315,
+          "correct": 432,
+          "predicted": 456,
+          "gold": 456
+        },
+        "JOB": {
+          "precision": 0.7543859649122807,
+          "recall": 0.5029239766081871,
+          "f1": 0.6035087719298246,
+          "correct": 86,
+          "predicted": 114,
+          "gold": 171
+        },
+        "LOCATION": {
+          "precision": 0.9295355753832075,
+          "recall": 0.9231992728925245,
+          "f1": 0.9263565891472868,
+          "correct": 4063,
+          "predicted": 4371,
+          "gold": 4401
+        },
+        "NAME": {
+          "precision": 0.9475524475524476,
+          "recall": 0.8575949367088608,
+          "f1": 0.9003322259136214,
+          "correct": 271,
+          "predicted": 286,
+          "gold": 316
+        },
+        "ORGANIZATION": {
+          "precision": 0.8517006802721089,
+          "recall": 0.819371727748691,
+          "f1": 0.8352234823215477,
+          "correct": 626,
+          "predicted": 735,
+          "gold": 764
+        },
+        "PATIENT_ID": {
+          "precision": 0.9778337531486146,
+          "recall": 0.9773413897280967,
+          "f1": 0.9775875094434651,
+          "correct": 1941,
+          "predicted": 1985,
+          "gold": 1986
+        },
+        "SYMPTOM_AND_DISEASE": {
+          "precision": 0.8883089770354906,
+          "recall": 0.7504409171075838,
+          "f1": 0.8135755258126194,
+          "correct": 851,
+          "predicted": 958,
+          "gold": 1134
+        },
+        "TRANSPORTATION": {
+          "precision": 0.946236559139785,
+          "recall": 0.9166666666666666,
+          "f1": 0.9312169312169313,
+          "correct": 176,
+          "predicted": 186,
+          "gold": 192
+        }
+      }
+    },
+    "delta_syllable_minus_word_f1": -0.000747,
+    "per_entity_f1_delta_syllable_minus_word": {
+      "AGE": -0.000203,
+      "DATE": -0.001129,
+      "GENDER": 0.00712,
+      "JOB": 0.041465,
+      "LOCATION": 0.002551,
+      "NAME": 0.002027,
+      "ORGANIZATION": -0.010023,
+      "PATIENT_ID": -0.000504,
+      "SYMPTOM_AND_DISEASE": -0.011028,
+      "TRANSPORTATION": -0.017845
+    }
+  },
+  "dev_oov_comparison": {
+    "native_dev_word_oov": {
+      "sentences": 2000,
+      "train_vocab_size": 5241,
+      "gold_support_field": "gold",
+      "micro": {
+        "precision": 0.8437086092715231,
+        "recall": 0.776829268292683,
+        "f1": 0.8088888888888889,
+        "correct": 637,
+        "predicted": 755,
+        "gold": 820
+      },
+      "per_type": {
+        "AGE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 0
+        },
+        "DATE": {
+          "precision": 0.9047619047619048,
+          "recall": 0.9047619047619048,
+          "f1": 0.9047619047619048,
+          "correct": 19,
+          "predicted": 21,
+          "gold": 21
+        },
+        "GENDER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 2,
+          "gold": 0
+        },
+        "JOB": {
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.28571428571428575,
+          "correct": 2,
+          "predicted": 4,
+          "gold": 10
+        },
+        "LOCATION": {
+          "precision": 0.8102189781021898,
+          "recall": 0.8430379746835444,
+          "f1": 0.826302729528536,
+          "correct": 333,
+          "predicted": 411,
+          "gold": 395
+        },
+        "NAME": {
+          "precision": 0.96,
+          "recall": 0.6956521739130435,
+          "f1": 0.8067226890756302,
+          "correct": 48,
+          "predicted": 50,
+          "gold": 69
+        },
+        "ORGANIZATION": {
+          "precision": 0.5348837209302325,
+          "recall": 0.41818181818181815,
+          "f1": 0.4693877551020408,
+          "correct": 23,
+          "predicted": 43,
+          "gold": 55
+        },
+        "PATIENT_ID": {
+          "precision": 0.9940828402366864,
+          "recall": 0.96,
+          "f1": 0.9767441860465116,
+          "correct": 168,
+          "predicted": 169,
+          "gold": 175
+        },
+        "SYMPTOM_AND_DISEASE": {
+          "precision": 0.6428571428571429,
+          "recall": 0.26865671641791045,
+          "f1": 0.37894736842105264,
+          "correct": 18,
+          "predicted": 28,
+          "gold": 67
+        },
+        "TRANSPORTATION": {
+          "precision": 0.9629629629629629,
+          "recall": 0.9285714285714286,
+          "f1": 0.9454545454545454,
+          "correct": 26,
+          "predicted": 27,
+          "gold": 28
+        }
+      }
+    },
+    "native_dev_syllable_oov": {
+      "sentences": 2000,
+      "train_vocab_size": 3965,
+      "gold_support_field": "gold",
+      "micro": {
+        "precision": 0.8713450292397661,
+        "recall": 0.7925531914893617,
+        "f1": 0.83008356545961,
+        "correct": 447,
+        "predicted": 513,
+        "gold": 564
+      },
+      "per_type": {
+        "AGE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 0
+        },
+        "DATE": {
+          "precision": 0.6551724137931034,
+          "recall": 0.9047619047619048,
+          "f1": 0.7599999999999999,
+          "correct": 19,
+          "predicted": 29,
+          "gold": 21
+        },
+        "GENDER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 0
+        },
+        "JOB": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 5
+        },
+        "LOCATION": {
+          "precision": 0.8465608465608465,
+          "recall": 0.8040201005025126,
+          "f1": 0.8247422680412371,
+          "correct": 160,
+          "predicted": 189,
+          "gold": 199
+        },
+        "NAME": {
+          "precision": 0.8909090909090909,
+          "recall": 0.8305084745762712,
+          "f1": 0.8596491228070176,
+          "correct": 49,
+          "predicted": 55,
+          "gold": 59
+        },
+        "ORGANIZATION": {
+          "precision": 0.56,
+          "recall": 0.4117647058823529,
+          "f1": 0.4745762711864407,
+          "correct": 14,
+          "predicted": 25,
+          "gold": 34
+        },
+        "PATIENT_ID": {
+          "precision": 0.9940119760479041,
+          "recall": 0.9485714285714286,
+          "f1": 0.9707602339181287,
+          "correct": 166,
+          "predicted": 167,
+          "gold": 175
+        },
+        "SYMPTOM_AND_DISEASE": {
+          "precision": 0.7058823529411765,
+          "recall": 0.27906976744186046,
+          "f1": 0.4,
+          "correct": 12,
+          "predicted": 17,
+          "gold": 43
+        },
+        "TRANSPORTATION": {
+          "precision": 0.8709677419354839,
+          "recall": 0.9642857142857143,
+          "f1": 0.9152542372881356,
+          "correct": 27,
+          "predicted": 31,
+          "gold": 28
+        }
+      }
+    },
+    "common_syllable_dev_matched_sentences": 1999,
+    "common_syllable_dev_split_mismatches": 1,
+    "word_projected_on_syllable_oov_vs_syl_vocab": {
+      "sentences": 1999,
+      "train_vocab_size": 3965,
+      "gold_support_field": "gold",
+      "micro": {
+        "precision": 0.8554913294797688,
+        "recall": 0.7886323268206039,
+        "f1": 0.8207024029574861,
+        "correct": 444,
+        "predicted": 519,
+        "gold": 563
+      },
+      "per_type": {
+        "AGE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 0
+        },
+        "DATE": {
+          "precision": 0.9047619047619048,
+          "recall": 0.9047619047619048,
+          "f1": 0.9047619047619048,
+          "correct": 19,
+          "predicted": 21,
+          "gold": 21
+        },
+        "GENDER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 0
+        },
+        "JOB": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 5
+        },
+        "LOCATION": {
+          "precision": 0.7523809523809524,
+          "recall": 0.7939698492462312,
+          "f1": 0.7726161369193154,
+          "correct": 158,
+          "predicted": 210,
+          "gold": 199
+        },
+        "NAME": {
+          "precision": 0.9591836734693877,
+          "recall": 0.8103448275862069,
+          "f1": 0.8785046728971961,
+          "correct": 47,
+          "predicted": 49,
+          "gold": 58
+        },
+        "ORGANIZATION": {
+          "precision": 0.5,
+          "recall": 0.4117647058823529,
+          "f1": 0.45161290322580644,
+          "correct": 14,
+          "predicted": 28,
+          "gold": 34
+        },
+        "PATIENT_ID": {
+          "precision": 0.9940828402366864,
+          "recall": 0.96,
+          "f1": 0.9767441860465116,
+          "correct": 168,
+          "predicted": 169,
+          "gold": 175
+        },
+        "SYMPTOM_AND_DISEASE": {
+          "precision": 0.8,
+          "recall": 0.27906976744186046,
+          "f1": 0.4137931034482758,
+          "correct": 12,
+          "predicted": 15,
+          "gold": 43
+        },
+        "TRANSPORTATION": {
+          "precision": 0.9629629629629629,
+          "recall": 0.9285714285714286,
+          "f1": 0.9454545454545454,
+          "correct": 26,
+          "predicted": 27,
+          "gold": 28
+        }
+      }
+    },
+    "syllable_on_syllable_oov_vs_syl_vocab": {
+      "sentences": 1999,
+      "train_vocab_size": 3965,
+      "gold_support_field": "gold",
+      "micro": {
+        "precision": 0.87109375,
+        "recall": 0.7921847246891652,
+        "f1": 0.8297674418604651,
+        "correct": 446,
+        "predicted": 512,
+        "gold": 563
+      },
+      "per_type": {
+        "AGE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 0
+        },
+        "DATE": {
+          "precision": 0.6551724137931034,
+          "recall": 0.9047619047619048,
+          "f1": 0.7599999999999999,
+          "correct": 19,
+          "predicted": 29,
+          "gold": 21
+        },
+        "GENDER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 0
+        },
+        "JOB": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct": 0,
+          "predicted": 0,
+          "gold": 5
+        },
+        "LOCATION": {
+          "precision": 0.8465608465608465,
+          "recall": 0.8040201005025126,
+          "f1": 0.8247422680412371,
+          "correct": 160,
+          "predicted": 189,
+          "gold": 199
+        },
+        "NAME": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8275862068965517,
+          "f1": 0.8571428571428572,
+          "correct": 48,
+          "predicted": 54,
+          "gold": 58
+        },
+        "ORGANIZATION": {
+          "precision": 0.56,
+          "recall": 0.4117647058823529,
+          "f1": 0.4745762711864407,
+          "correct": 14,
+          "predicted": 25,
+          "gold": 34
+        },
+        "PATIENT_ID": {
+          "precision": 0.9940119760479041,
+          "recall": 0.9485714285714286,
+          "f1": 0.9707602339181287,
+          "correct": 166,
+          "predicted": 167,
+          "gold": 175
+        },
+        "SYMPTOM_AND_DISEASE": {
+          "precision": 0.7058823529411765,
+          "recall": 0.27906976744186046,
+          "f1": 0.4,
+          "correct": 12,
+          "predicted": 17,
+          "gold": 43
+        },
+        "TRANSPORTATION": {
+          "precision": 0.8709677419354839,
+          "recall": 0.9642857142857143,
+          "f1": 0.9152542372881356,
+          "correct": 27,
+          "predicted": 31,
+          "gold": 28
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Direct dependencies for Project 7 (Vietnamese NER - PhoNER_COVID19).
+# On a CPU-only machine without PyTorch, install the CPU wheel first if needed:
+#   python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.6.0"
+# Then install all dependencies and the local package in editable mode:
+#   python -m pip install -r requirements.txt
+
+torch>=2.6.0
+numpy>=1.26
+PyYAML>=6.0
+seqeval==1.2.2
+transformers==4.57.6
+huggingface-hub==0.36.2
+tqdm>=4.66
+matplotlib>=3.8
+tensorboard>=2.14
+jupyterlab
+ipykernel
+nbformat
+nbclient
+pytest>=8.0
+-e .

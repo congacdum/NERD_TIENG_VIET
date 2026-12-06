@@ -1,0 +1,16 @@
+seed: 42
+split_level: syllable
+batch_size: 32
+epochs: 12
+patience: 3
+learning_rate: 0.001
+weight_decay: 0.01
+grad_clip: 5.0
+min_word_freq: 1
+word_dim: 100
+char_dim: 32
+char_filters: 64
+hidden_dim: 128
+dropout: 0.3
+constrain_bio: true
+use_char_cnn: true

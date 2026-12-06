@@ -50,6 +50,8 @@ class ValidationReport:
     unknown_pred_labels: list[dict[str, Any]] = field(default_factory=list)
     bio_violation_sentences: int = 0
     bio_violation_count: int = 0
+    orphan_token_count: int = 0
+    invalid_transition_count: int = 0
     bio_violations_by_sentence: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     policy_actions: list[dict[str, Any]] = field(default_factory=list)
 
@@ -87,6 +89,8 @@ class ValidationReport:
             "unknown_pred_label_count": len(self.unknown_pred_labels),
             "bio_violation_sentences": self.bio_violation_sentences,
             "bio_violation_count": self.bio_violation_count,
+            "orphan_token_count": self.orphan_token_count,
+            "invalid_transition_count": self.invalid_transition_count,
             "policy_action_count": len(self.policy_actions),
             "policy_actions": list(self.policy_actions),
         }
@@ -142,6 +146,24 @@ def find_bio_violations(tags: Sequence[str]) -> list[BIOViolation]:
         prev_tag = tag
 
     return violations
+
+
+def count_invalid_bio_transitions(tags: Sequence[str]) -> int:
+    """Count IOB2 transition breaks (matches PhoBERT invalid_bio_transitions).
+
+    Unlike ``find_bio_violations`` (which counts every invalid/orphan token), a contiguous run
+    of ``I-<TYPE>`` after an invalid entry (e.g. ``O I-LOCATION I-LOCATION``) counts as 1
+    invalid transition start rather than 2 orphan tokens.
+    """
+    errs = 0
+    prev = "O"
+    for tag in tags:
+        if isinstance(tag, str) and tag.startswith("I-"):
+            kind = tag[2:]
+            if prev != f"B-{kind}" and prev != f"I-{kind}":
+                errs += 1
+        prev = tag if isinstance(tag, str) else "O"
+    return errs
 
 
 def _is_valid_string_list(value: Any) -> bool:
@@ -337,10 +359,16 @@ def align_and_validate(
             continue
 
         violations = find_bio_violations(rec_pred)
-        if violations:
+        transitions = count_invalid_bio_transitions(rec_pred)
+        if violations or transitions:
             report.bio_violation_sentences += 1
             report.bio_violation_count += len(violations)
-            report.bio_violations_by_sentence[sid] = [v.to_dict() for v in violations]
+            report.orphan_token_count += sum(
+                1 for v in violations if v.reason in {"orphan_inside_tag", "type_mismatch_inside_tag"}
+            )
+            report.invalid_transition_count += transitions
+            if violations:
+                report.bio_violations_by_sentence[sid] = [v.to_dict() for v in violations]
 
         aligned_rows.append(
             {

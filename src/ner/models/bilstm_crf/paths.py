@@ -5,10 +5,22 @@ from pathlib import Path
 
 
 def project_root():
-    candidate = Path(os.environ.get("NER_PROJECT_ROOT", Path.cwd())).resolve()
-    for directory in (candidate, *candidate.parents):
-        if (directory / "configs/bilstm_crf/default.yaml").is_file():
-            return directory
+    configured = os.environ.get("NER_PROJECT_ROOT")
+    if configured is not None:
+        if not configured.strip():
+            raise FileNotFoundError("NER_PROJECT_ROOT is set to an empty value. Point it to the project directory.")
+        candidate = Path(configured).expanduser().resolve()
+        if not candidate.is_dir():
+            raise FileNotFoundError(f"NER_PROJECT_ROOT does not point to an existing directory: {candidate}")
+        for directory in (candidate, *candidate.parents):
+            if (directory / "configs/bilstm_crf/default.yaml").is_file():
+                return directory
+        raise FileNotFoundError("Project root not found. Set NER_PROJECT_ROOT to the project directory.")
+
+    for start in (Path.cwd().resolve(), Path(__file__).resolve().parent):
+        for directory in (start, *start.parents):
+            if (directory / "configs/bilstm_crf/default.yaml").is_file():
+                return directory
     raise FileNotFoundError("Project root not found. Set NER_PROJECT_ROOT to the project directory.")
 
 
